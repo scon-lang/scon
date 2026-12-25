@@ -1,0 +1,31 @@
+{
+  "scope": "sip-0002/elaborated-steps",
+  "source_sha256": "b55fecbfc13a7ff9bd80a3e5868fae4d27485a751cc99879755a3289441f4005",
+  "theorem_axioms": {
+    "Control.reachable_bad": [],
+    "Control.reachable_safe": [
+      "propext"
+    ],
+    "Control.unreachable_bad": [
+      "propext"
+    ],
+    "candidate_unique": [],
+    "induction_sound": [
+      "propext"
+    ],
+    "judge_iff": [],
+    "model_deterministic": [],
+    "model_total": [],
+    "observation_deterministic": [],
+    "observation_preserves": [
+      "propext"
+    ],
+    "pass_append": [
+      "propext"
+    ],
+    "preserves": [
+      "propext"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.19.0"
+}

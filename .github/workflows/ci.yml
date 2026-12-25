@@ -39,6 +39,11 @@ jobs:
           test -z "$(gofmt -l cmd internal examples)"
           go vet ./...
           go build -trimpath -o bin/scon ./cmd/scon
+      - name: Check SIP 0002 foundations and independent vectors
+        run: |
+          python3 conformance/foundation/check.py
+          python3 conformance/foundation/check_lean.py > "$RUNNER_TEMP/foundation.json"
+          diff -u conformance/foundation/axioms.json "$RUNNER_TEMP/foundation.json"
       - name: Run Go, Lean and runtime tests
         run: go test -race -count=1 ./...
       - name: Check language conformance and MCP stdio

@@ -14,11 +14,15 @@ go mod tidy -diff
 gofmt -l cmd internal examples
 go vet ./...
 go build -trimpath -o bin/scon ./cmd/scon
+python3 conformance/foundation/check.py
+python3 conformance/foundation/check_lean.py
 SCON_REQUIRE_LEAN=1 SCON_REQUIRE_RUNTIMES=1 go test -race -count=1 ./...
 python3 conformance/check.py
 ```
 
 Formatting should list no files. The Python suite includes [MCP stdio integration](tests/mcp_stdio.py). For byte-exact replay of the checked-in bundles use `python3 tests/evidence.py ./bin/scon` on Linux x86-64 with the recorded Lean build. Other platforms can produce different version records. Keep the originals when generating new evidence.
+
+The [SIP 0002 checks](conformance/foundation/README.md) cover an abstract Lean model and language-neutral fixtures. CI compares the freshly checked axiom inventory to the tracked one.
 
 ## Review checklist
 

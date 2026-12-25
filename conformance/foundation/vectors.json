@@ -1,0 +1,114 @@
+{
+  "suite": "sip-0002/phase-1",
+  "exploration": {
+    "Counter": [3, 3, 2, 1],
+    "Transfer": [11, 110, 55, 55],
+    "Risk": [1, 110, 110, 0],
+    "Access": [1, 4, 4, 0],
+    "Door": [2, 4, 2, 2],
+    "Robot": [1, 8, 4, 4]
+  },
+  "models": [
+    ["Counter.inc", {"n":0}, {}, ["Ok", "Unit", {"n":1}]],
+    ["Counter.inc", {"n":1}, {}, ["Ok", "Unit", {"n":2}]],
+    ["Counter.inc", {"n":2}, {}, ["Excluded", "requires.room", {"n":2}]],
+    ["Counter.unguarded", {"n":2}, {}, ["Violates", "range.n", {"n":2}]],
+    ["Transfer.move", {"a":10,"b":0}, {"m":10}, ["Ok", "Unit", {"a":0,"b":10}]],
+    ["Transfer.move", {"a":0,"b":10}, {"m":1}, ["Excluded", "requires.funds", {"a":0,"b":10}]],
+    ["Transfer.move", {"a":10,"b":0}, {"m":0}, ["OutOfDomain", "m", {"a":10,"b":0}]],
+    ["Transfer.shortCredit", {"a":10,"b":0}, {"m":1}, ["Violates", "ensures.credit", {"a":10,"b":0}]],
+    ["Risk.approve", {}, {"held":8,"lots":2}, ["Ok", true, {}]],
+    ["Risk.approve", {}, {"held":8,"lots":3}, ["Ok", false, {}]],
+    ["Risk.cap11", {}, {"held":1,"lots":10}, ["Violates", "ensures.cap", {}]],
+    ["Access.read", {}, {"auth":true,"owner":false}, ["Ok", false, {}]],
+    ["Access.read", {}, {"auth":true,"owner":true}, ["Ok", true, {}]],
+    ["Access.either", {}, {"auth":false,"owner":true}, ["Violates", "ensures.private", {}]],
+    ["Door.enter", {"open":false}, {}, ["Ok", "Unit", {"open":true}]],
+    ["Door.enter", {"open":true}, {}, ["Excluded", "requires.closed", {"open":true}]],
+    ["Door.close", {"open":true}, {}, ["Ok", "Unit", {"open":false}]],
+    ["Robot.move", {}, {"fresh":false,"clear":true,"request":true}, ["Excluded", "assume.sample", {}]],
+    ["Robot.move", {}, {"fresh":true,"clear":false,"request":true}, ["Ok", false, {}]],
+    ["Robot.ignoreClear", {}, {"fresh":true,"clear":false,"request":true}, ["Violates", "ensures.interlock", {}]],
+    ["Entry.tick", {"mode":"Locked","last":0}, {"e":{"now":4,"unlock":true}}, ["Ok", "Unit", {"mode":"Closed","last":4}]],
+    ["Entry.tick", {"mode":"Open","last":4}, {"e":{"now":3,"unlock":false}}, ["Excluded", "assume.sample", {"mode":"Open","last":4}]],
+    ["Entry.tick", {"mode":"Open","last":4}, {"e":{"now":4,"unlock":false}}, ["Ok", "Unit", {"mode":"Open","last":4}]],
+    ["Entry.rewind", {"mode":"Open","last":4}, {"e":{"now":4,"unlock":false}}, ["Violates", "step.ordered", {"mode":"Open","last":4}]]
+  ],
+  "observations": [
+    ["Scheduler.grant", {"pending":4,"active":true}, {}, {"result":1,"post":{"pending":3,"active":true}}, "Conforms"],
+    ["Scheduler.grant", {"pending":4,"active":true}, {}, {"result":4,"post":{"pending":0,"active":true}}, "Conforms"],
+    ["Scheduler.grant", {"pending":4,"active":true}, {}, {"result":1,"post":{"pending":2,"active":true}}, "Violates:ensures.accounted"],
+    ["Scheduler.grant", {"pending":4,"active":true}, {}, {"result":1,"post":{"pending":2,"active":false}}, "Violates:frame.active"],
+    ["Scheduler.grant", {"pending":4,"active":true}, {}, {"result":0,"post":{"pending":4,"active":false}}, "Violates:range.result"],
+    ["Router.choose", {}, {"westReady":false}, {"result":"East","post":{}}, "Conforms"],
+    ["Router.choose", {}, {"westReady":false}, {"result":"West","post":{}}, "Violates:ensures.available"],
+    ["Router.choose", {}, {"westReady":true}, {"result":"East","post":{}}, "Conforms"],
+    ["Router.choose", {}, {"westReady":true}, {"result":"West","post":{}}, "Conforms"],
+    ["Router.choose", {}, {"westReady":true}, {"post":{}}, "Incomplete"],
+    ["Router.choose", {}, {"westReady":true}, {"result":"East"}, "Incomplete"]
+  ],
+  "traces": [
+    {
+      "case": "clean exclusion between admitted transfers",
+      "steps": [
+        [0,[10,0],6,"Ok",[4,6]],
+        [1,[4,6],5,"Excluded:requires.funds",[4,6]],
+        [2,[4,6],4,"Ok",[0,10]]
+      ],
+      "receipt": ["Conforms",2,[1],null]
+    },
+    {
+      "case": "all excluded",
+      "steps": [[0,[4,6],5,"Excluded:requires.funds",[4,6]]],
+      "receipt": ["Excluded",0,[0],null]
+    },
+    {
+      "case": "mutation on exclusion",
+      "steps": [[0,[4,6],5,"Excluded:requires.funds",[3,7]]],
+      "receipt": ["Violates:binding.stasis",0,[0],0]
+    },
+    {
+      "case": "incorrect rejection label",
+      "steps": [[0,[4,6],5,"Excluded:requires.other",[4,6]]],
+      "receipt": ["Violates:binding.response",0,[0],0]
+    },
+    {
+      "case": "no inferred rollback",
+      "steps": [[0,[4,6],5,"Excluded:requires.funds",null],[1,[4,6],4,"Ok",[0,10]]],
+      "receipt": ["Incomplete",0,[0],0]
+    },
+    {
+      "case": "missing event",
+      "steps": [[0,[10,0],6,"Ok",[4,6]],[2,[4,6],4,"Ok",[0,10]]],
+      "receipt": ["Incomplete",1,[],1]
+    },
+    {
+      "case": "first discrepancy survives missing suffix",
+      "steps": [[0,[10,0],6,"Ok",[5,5]],[1,[5,5],4,"Ok",null]],
+      "receipt": ["Violates:model.a",0,[],0]
+    },
+    {
+      "case": "unreported intervening change",
+      "steps": [[0,[10,0],6,"Ok",[4,6]],[1,[3,7],3,"Ok",[0,10]]],
+      "receipt": ["Violates:binding.continuity",1,[],1]
+    },
+    {
+      "case": "empty",
+      "steps": [],
+      "receipt": ["Incomplete",0,[],0]
+    }
+  ],
+  "floor": [[-3,2,-2],[-4,2,-2],[0,7,0],[3,2,1],[7,0,"Invalid"],[7,-1,"Invalid"]],
+  "static": [
+    ["enum",["Mode",["Closed","Open","Locked"],"Mode","Locked"],"Valid"],
+    ["enum",["Mode",["Closed","Open","Locked"],"Color","Locked"],"Invalid"],
+    ["enum",["Mode",["Closed","Open","Locked"],"Mode","Other"],"Invalid"],
+    ["record",[["lots","live"],["live","lots"]],"Valid"],
+    ["record",[["lots","live"],["lots"]],"Invalid"],
+    ["record",[["lots","live"],["lots","lots","live"]],"Invalid"],
+    ["frame",[["open"],[],[]],"Invalid"],
+    ["frame",[["n"],["n"],["n"]],"Invalid"],
+    ["frame",[["a","b"],["a"],["b"]],"Valid"],
+    ["frame",[[],[],[]],"Valid"]
+  ]
+}

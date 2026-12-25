@@ -1,4 +1,6 @@
 *.scon -text
+conformance/foundation/Foundation.lean text eol=lf
+conformance/foundation/axioms.json text eol=lf
 docs/history/invariant-draft-1/discount.json -text
 examples/guarantees/proofs/** -text
 examples/guarantees/translations/** -text
