@@ -4,7 +4,7 @@
 
 SCON is an experimental open-source language for describing what a system can do, which rules it must follow and how to check its guarantees.
 
-[Try a contract](#try-a-system-contract) · [Choose a check](#choose-the-check) · [Long-term architecture](#long-term-architecture) · [Specification](SPECIFICATION.md)
+[Try a contract](#try-a-system-contract) · [Choose a check](#choose-the-check) · [Long-term architecture](#long-term-architecture) · [Roadmap](#roadmap) · [Specification](SPECIFICATION.md)
 
 ![A SCON contract connects code and formal logic to AI, an autonomous car, robotics and spacecraft.](docs/assets/scon-overview.png)
 
@@ -55,10 +55,23 @@ The goal is to let different tools work from the same contract. A canonical inte
 
 The [current implementation](PROJECT_OVERVIEW.md#architecture-today) has an experimental [stack IR](docs/backends/translation.md) for a subset of numeric rules and a [local Draft 1 catalog](spec/protocol/README.md). The shared IR, broader evidence exchange and support for physical and autonomous systems are [research goals](ROADMAP.md).
 
+## Roadmap
+
+| Phase | Milestone | Status |
+| --- | --- | --- |
+| 1 | [Lean 4 proofs and conformance vectors](conformance/foundation/README.md) for the step model | ✅ Complete |
+| 2 | [Native `.scon` syntax](proposals/0003-native-source.md) and [Core IR](docs/design/CORE_IR.md) | 🟡 Proposed |
+| 3 | Native parser, type checker and evaluator | ⏳ Planned |
+| 4 | Symbolic verification and Lean proofs for native contracts | ⏳ Planned |
+| 5 | [Trace replay and conformance receipts](docs/design/EVIDENCE_AND_RECEIPTS.md) | ⏳ Planned |
+| 6 | Cross-language contract discovery and evidence exchange | 🔭 Future |
+| 7 | Temporal, distributed and physical systems | 🔬 Research |
+
+Parser work awaits approval of the native syntax. See the [detailed roadmap](ROADMAP.md) for longer-term goals and verification criteria.
+
 ## Explore
 
-- [Language foundation proposal](proposals/0002-language-foundation.md) · [Phase 1 proofs and conformance vectors](conformance/foundation/README.md)
-- [Philosophy](PHILOSOPHY.md) · [Project overview](PROJECT_OVERVIEW.md) · [Roadmap](ROADMAP.md)
+- [Philosophy](PHILOSOPHY.md) · [Project overview](PROJECT_OVERVIEW.md) · [Language foundation proposal](proposals/0002-language-foundation.md)
 - [Language drafts](spec/README.md) · [SCON Protocol](spec/protocol/README.md) · [Conformance](conformance/check.py)
 - [Migration from BCS and BCP](docs/migration.md) · [Changes](CHANGELOG.md)
 - [Build and contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY.md)
