@@ -19,7 +19,7 @@ Erase bounds to get the carrier `|Int[l..h]| = Int` and `|Bool| = Bool`. Only a 
 
 An enum or record type is identified by system and declaration name. A record has at least one field. Construct it with `Order { lots = n, live = true }`, naming each field exactly once. Project by `order.lots`. Compare records of the same declaration fieldwise. Carriers erase numeric bounds recursively while retaining nominal identity. Check record bounds at state and feature boundaries in ascending field order. Restrict local rule signatures to scalar carriers in this slice. Enum values compare only within one declaration. Enumerate cases by ASCII case name, independent of source order.
 
-No implicit units. Small integer examples use a separately declared interpretation such as counts of a single indivisible token. The profile cannot check dimensional mistakes. Preserve legacy Money, Decimal, scale and currency metadata in their original profiles. Defer native decimal literals, conversion, physical units and rounding until each has exact rules. Floating point and coercion through host JSON numbers are excluded.
+No implicit units. Small integer examples use a separately declared interpretation such as counts of a single indivisible token. The profile cannot check dimensional mistakes. The existing Money and Decimal examples depend on explicit scales and currency tags. Defer native decimal literals, conversion, physical units and rounding until each has exact rules. Floating point and implicit numeric coercions are excluded.
 
 ## Static judgments
 

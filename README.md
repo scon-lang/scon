@@ -8,7 +8,9 @@ SCON is an experimental open-source language for describing what a system can do
 
 ![A SCON contract connects code and formal logic to AI, an autonomous car, robotics and spacecraft.](docs/assets/scon-overview.png)
 
-Today you can check deterministic decisions, such as how many tasks a scheduler admits or when an order qualifies for a discount. Each `.scon` file is a versioned UTF-8 JSON document. The [SCON Specification](SPECIFICATION.md) defines its meaning independently of the Go tools.
+You can use SCON to check how many tasks a scheduler admits or when an order qualifies for a discount. The [SCON Specification](SPECIFICATION.md) defines what each contract means independently of the Go tools.
+
+The CLI currently reads the JSON-based [Drafts 1–3](spec/README.md). [SIP 0003](proposals/0003-native-source.md) proposes native `.scon` source with no JSON dependency. The native parser is still pending.
 
 ## Try a system contract
 

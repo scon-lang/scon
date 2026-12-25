@@ -33,7 +33,7 @@ Ordinary `feature` supplies a reference model. The explicit `relation feature` m
 
 Each model field must occur once in `next` or `unchanged`. For a relation, partition fields between `changes` and `unchanged`. No wildcard. A new field forces every feature to account for it. A model's `unchanged n` expands to `next n = pre.n` with the frame obligation retained. Reading a partially computed field is forbidden. For example, `assume ordered: pre.last <= now` attributes monotonic input time to the environment. A separate `step monotone: pre.last <= post.last` constrains the provider across all operations. Neither establishes the accuracy of a clock.
 
-A native invariant only mentions state. The existing `no_invented_tasks` in the [batch rule](../../examples/systems/batch-limit.scon) relates input and output at a call. Its natural native claim would be a postcondition. During legacy replay preserve its **original invariant phase**, label and diagnostic priority. Equivalence of predicate truth alone does not justify moving a label.
+A native invariant only mentions state. The existing `no_invented_tasks` in the [batch rule](../../examples/systems/batch-limit.scon) relates input and output at a call. Its natural native claim would be a postcondition. Its recorded draft evidence refers to the **original invariant phase**, label and diagnostic priority. Equivalence of predicate truth alone does not justify moving a label.
 
 ## Deciding who owes what
 
@@ -43,6 +43,6 @@ The same distinction applies to the [queue scenario](../../proposals/0001-system
 
 ## Composition boundary
 
-Keep pinned, acyclic cross-contract calls in the legacy profiles. For native v0.1 restrict composition to local rules, simultaneous coordinates and conjunction of obligations. No feature can invoke another feature. No namespace inheritance, implicit state sharing, event loop or dynamic discovery is needed. [Product and refinement conditions](MATHEMATICAL_FOUNDATION.md) explain what would be required to compose independently deployed providers.
+Drafts 2–3 define pinned, acyclic cross-contract calls. For native v0.1 restrict composition to local rules, simultaneous coordinates and conjunction of obligations. No feature can invoke another feature. No namespace inheritance, implicit state sharing, event loop or dynamic discovery is needed. [Product and refinement conditions](MATHEMATICAL_FOUNDATION.md) explain what would be required to compose independently deployed providers.
 
 **Open.** Decide what lint should flag a relation whose claims accept every possible value, or an assumption that rules out all difficult requests. Preserve explicit counterexamples and report uncovered features even when a lint is unavailable.

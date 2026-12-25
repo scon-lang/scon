@@ -6,7 +6,7 @@
 
 ## Recommendation
 
-Define SCON over finite, discrete steps. Separate a deterministic **reference model** that computes a candidate from a **behavioral contract** that judges supplied responses without prescribing a choice. Keep the environment, caller and provider obligations distinct. Preserve JSON drafts through frozen compatibility paths. Take explicit braces and `pre.` / `post.` to review as the leading notation. No syntax selection is final.
+Define SCON over finite, discrete steps. Separate a deterministic **reference model** that computes a candidate from a **behavioral contract** that judges supplied responses without prescribing a choice. Keep the environment, caller and provider obligations distinct. Use a single native frontend and `.scon` as the only contract file extension. Parsing, type checking, the semantic IR, verification and evidence replay must work without JSON. Take explicit braces and `pre.` / `post.` to review as the leading notation. No syntax selection is final.
 
 This review pauses feature expansion, new generation targets, registries, enterprise capabilities and further protocol work. The proposal does not authorize a parser, compiler rewrite or conversion of existing files. Further implementation requires separate approval.
 
@@ -51,7 +51,7 @@ The first step proposes 256 and leaves 1. The second proposes 1 and leaves 0. Th
 | [5. Type system](../docs/design/TYPE_SYSTEM.md) and [formal semantics](../docs/design/FORMAL_SEMANTICS.md) | Which expressions are legal and how does each request succeed, fail or remain unresolved? |
 | [6. Verification model](../docs/design/VERIFICATION_MODEL.md) | What can finite exploration, a checked theorem or a replay actually establish? |
 | [7. Syntax alternatives](../docs/design/SYNTAX_ALTERNATIVES.md) | How do three notations handle the same six systems, defects and boundary decisions? |
-| [8. Frontend migration](../docs/design/FRONTEND_MIGRATION.md) | Which nodes, readers, backends and tests can be shared without weakening a claim? |
+| [8. Frontend migration](../docs/design/FRONTEND_MIGRATION.md) | How can we move the repository examples to native source and preserve meaningful checks? |
 | [9. Evidence and receipts](../docs/design/EVIDENCE_AND_RECEIPTS.md) | Which identities, bindings and observations support a replayable claim? |
 
 ## Changes after external review
@@ -60,7 +60,7 @@ The first step proposes 256 and leaves 1. The second proposes 1 and leaves 0. Th
 - Extend the proposed finite core with enums, flat records, constant multiplication and positive-literal floor division. [Draft 1](../spec/language/README.md) offers `div_floor`. [Draft 2](../spec/language/draft-2.md) and its Draft 3 extension offer specialized `discount_floor`. Neither exposes general multiplication or division. Fixed-rate arithmetic is expressible in the revised proposal. Currency, scale, dynamic rates, nested records, timestamps and graph semantics still prevent a full compatibility claim.
 - Permit pre-state in assumptions. Introduce shared step invariants, explicit grouped frames, implication and equivalence. Plan tagged payload results separately.
 - Use QF_LIA after encoding finite types for eligible symbolic problems. Keep small-domain search for witnesses. General relational feasibility can require quantifier alternation. No solver timings have been measured.
-- Keep historical validation and failure rules outside Core IR v1. Require evidence of exact overlap for any legacy translation. Review [canonical identity and trace receipts](../docs/design/EVIDENCE_AND_RECEIPTS.md) alongside language design, without adding protocol functionality.
+- Keep historical validation and failure rules outside Core IR v1. Use the repository examples as regression cases without retaining a second frontend. Review [canonical identity and trace receipts](../docs/design/EVIDENCE_AND_RECEIPTS.md) alongside language design, without adding protocol functionality.
 
 ## Phase 1 clarifications for review
 
@@ -77,10 +77,14 @@ The first step proposes 256 and leaves 1. The second proposes 1 and leaves 0. Th
 | How is a result selected? | Simultaneous model equations or an external candidate for a relation. Explicit frame in both modes. | Relational exploration requires all allowed successors. A strategy witnessing one choice can miss a failure. |
 | Where do bounds apply? | Exact signed intermediate integers and bounded storage, input and result domains. Check every admitted candidate. | Static interval rejection may simplify some targets but loses guarded operations and changes which source is accepted. |
 | Which clauses are distinct? | Separate assumptions and caller requirements. Require postconditions for relations. Check shared step and state invariants. | Review whether to warn on models that have only structural checks. |
-| How much composition? | Local total rules and conjunction first. Preserve existing pinned calls in the legacy readers. | Native imports need explicit revision, failure, state ownership and circularity rules. |
+| How much composition? | Local total rules and conjunction first. Keep draft-specific call behavior out of the native core. | Native imports need explicit revision, failure, state ownership and circularity rules. |
 | Which surface is the leading candidate? | Review braces first for explicit ownership. Compare indentation and mathematical notation on equal terms. | Measured semantic errors, accessibility and repair effort should drive selection. No layout has been adopted. |
 | What counts as verification? | Report reachable safety, induction, non-vacuity, translation and implementation evidence separately. | Decide which uncovered features block overall success and which observations future adapters must preserve. |
-| How do sources coexist? | Keep the existing JSON readers and their identifiers. Require explicit native version selection and reject ambiguous or unsupported input. | Decide suffix, envelope, diagnostics, serialization and whether canonical JSON interchange is a public compatibility commitment. |
+| What does a native author need? | One `.scon` file. The compiler builds a typed IR in memory. No JSON reader, schema, intermediate file or fallback is required. | Decide the native version declaration and diagnostic format. |
+
+## Native source review
+
+[SIP 0003](0003-native-source.md) turns the leading notation into a proposed grammar. It specifies one source extension, a direct path from native source to the in-memory model and a build test for independence from JSON. The [Core node dictionary](../docs/design/CORE_IR.md) describes the values a native frontend would produce.
 
 ## Gate before frontend implementation
 
@@ -100,7 +104,7 @@ Phase 1 uses the [pinned Lean version](../lean-toolchain) and [language-neutral 
 | --- | --- | --- |
 | 1 | Mechanize the step model and check independent reference vectors. | Checked foundational statements and reviewed, published independent vectors before frontend work. |
 | 2 | Specify the minimal Core node dictionary, canonicalization and independent reader comparison. | Agreement on canonical bytes, digests, failures and binding requirements for positive and negative vectors. |
-| 3 | Test a shadow translator on the exact supported legacy overlap. | Original paths unchanged. Unsupported cases stay explicit. Separate observational projections from full equivalence. |
+| 3 | Document expected behavior for each repository example. | Boundary results, exclusions, failing controls and unsupported features are recorded independently of the draft encoding. |
 | 4 | Compare the three notations with authors and agents. Review one grammar and source envelope. | Recorded decision and explicit approval for parser work. |
 | 5 | Implement in isolation, starting with pure features and observation checks, then state and eligible symbolic verification. | Independent agreement on scope, state counts, witnesses, failure order and incomplete searches. |
 | 6 | Evaluate existing proof and execution paths on justified subsets. | Correspondence argument and retained positive and negative controls. |

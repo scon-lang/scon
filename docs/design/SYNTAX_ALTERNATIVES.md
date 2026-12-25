@@ -288,8 +288,23 @@ These are design hypotheses. No parser or AI-generation benchmark has been built
 | Formatting consistency | Can normalize indentation without changing owner | Layout constrains formatting and snippet reindentation | Alignment optional, font and normalization need tests |
 | Composability | Balanced fragments move together | Moving a block requires rebasing its indentation | Flat sections make fragment boundaries significant |
 | Long-term extension | New declarations can be delimited locally | Nested constructs need layout interaction rules | Additional operators require precedence and glyph policy |
-| Backward compatibility | First keyword distinguishes from JSON object | Same, with significant whitespace | Distinct initial keyword, requires reliable Unicode transport |
+| Backward compatibility | Rewrite repository examples with explicit braces | Rewrite with significant whitespace | Rewrite with reliable Unicode transport |
 
 **Working preference.** Take A to review because explicit ownership and full state names make missing frames, moved clauses and pasted fragments easier to diagnose. Keep C as a useful review notation. B merits preference if evidence shows fewer authoring errors in layout-preserving workflows. Shipping three equivalent grammars would multiply compatibility work.
 
-**Selection experiment after approval.** Give the same six tasks and boundary changes to independent authors and agents under matched conditions. Randomize presentation, record first-attempt validity, correct outcome predictions, wrong-owner clauses, undetected semantic changes, repair time and formatting stability. Include an omitted credit, a lost prime, a moved requirement, a dropped guard, a reversed cap and a stale sample. Compare normalized equations, labels and every finite decision against the same oracle. Treat a silently changed promise as more serious than a rejected parse. Revisit the recommendation before assigning syntax or a suffix.
+## Preliminary comparison on the six shared examples
+
+A text comparison of the example blocks found 57 lines for A, 44 for B and 50 for C, including blank lines. Removing the 13 lines containing only closing braces from A and changing each block opener to a colon reproduces B exactly. All three blocks cover the same six systems. This is a comparison of the source examples, not a study of author or agent performance.
+
+The following edits isolate what an author could accidentally change. The outcomes follow from the proposed rules. No parser was used.
+
+| Edit | A | B | C |
+| --- | --- | --- | --- |
+| Dedent Transfer's credit claim one level | Stays inside the feature | Invalid at system scope | Remains inside the current operation |
+| Drop the distinction between old and new balances in the credit claim | `pre.b - pre.b == m` typechecks and fails for a positive transfer | Same as A | Losing one prime produces `b - b = m` with the same failure |
+| Omit the counter's bound guard | Third increment fails the range check | Same | Same |
+| Replace the robot command with an unconditional false decision | The interlock alone still passes | Same | Same |
+
+A makes ownership robust to reindentation. B removes closing lines. C compresses state references but makes a one-character edit consequential. None protects against a weak claim. Keep independent positive and negative cases in every version. [SIP 0003](../../proposals/0003-native-source.md) records the proposed grammar for A.
+
+**Authoring experiment still open.** Give the same six tasks and boundary changes to independent authors and agents under matched conditions. Randomize presentation, record first-attempt validity, correct outcome predictions, wrong-owner clauses, undetected semantic changes, repair time and formatting stability. Include an omitted credit, a lost prime, a moved requirement, a dropped guard, a reversed cap and a stale sample. Compare normalized equations, labels and every finite decision against the same oracle. Treat a silently changed promise as more serious than a rejected parse. Revisit the recommendation before adopting a grammar. All candidates use `.scon`.
