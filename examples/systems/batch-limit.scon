@@ -1,0 +1,27 @@
+{
+  "specification": "scon/draft-3",
+  "profile": "typed-pricing/1",
+  "rule": "example.scheduler/batch_limit",
+  "revision": "1",
+  "description": "Given a queue depth of up to 4096 tasks, admit at most 256 tasks in this batch.",
+  "imports": {},
+  "input": {"type": "Integer", "min": "0", "max": "4096"},
+  "output": {"type": "Integer", "min": "0", "max": "4096"},
+  "guarantees": {
+    "requires": {},
+    "ensures": {
+      "batch_cap": ["ge", ["integer", "256"], "output"],
+      "fill_available_slots": ["if", ["ge", "input", ["integer", "256"]],
+        ["eq", "output", ["integer", "256"]], ["eq", "output", "input"]]
+    },
+    "invariants": {"no_invented_tasks": ["ge", "input", "output"]}
+  },
+  "expression": ["if", ["ge", "input", ["integer", "256"]], ["integer", "256"], "input"],
+  "examples": [
+    {"input": "0", "expected": "0"},
+    {"input": "255", "expected": "255"},
+    {"input": "256", "expected": "256"},
+    {"input": "257", "expected": "256"},
+    {"input": "4096", "expected": "256"}
+  ]
+}

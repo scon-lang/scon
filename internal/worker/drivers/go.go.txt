@@ -1,0 +1,31 @@
+// The local comparison worker imports only the freshly generated package.
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+
+	"scon.local/comparison/rule"
+)
+
+func main() {
+	w := bufio.NewWriterSize(os.Stdout, 64*1024)
+	for x := rule.InputMin; ; x++ {
+		d := rule.Evaluate(x)
+		output := ""
+		if d.Output != nil {
+			output = strconv.FormatInt(*d.Output, 10)
+		}
+		if _, err := fmt.Fprintf(w, "%d\t%s\t%s\t%s\n", x, d.Status, output, d.FailedCheck); err != nil {
+			panic(err)
+		}
+		if x == rule.InputMax {
+			break // An inclusive interval can end at MaxInt64.
+		}
+	}
+	if err := w.Flush(); err != nil {
+		panic(err)
+	}
+}

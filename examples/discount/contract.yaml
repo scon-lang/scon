@@ -1,0 +1,14 @@
+version: 1
+rule: discount
+input: {name: subtotal_cents, min: 0, max: 1000000}
+policy:
+  kind: subtract_floor_fraction_at_or_above
+  threshold_cents: 10000
+  numerator: 1
+  denominator: 10
+examples:
+  - {input: 9999, expected: 9999}
+  - {input: 10000, expected: 9000}
+  - {input: 10001, expected: 9001}
+  - {input: 10009, expected: 9009}
+  - {input: 10010, expected: 9009}

@@ -1,0 +1,22 @@
+{
+  "protocol": "invariant/draft-1",
+  "profile": "integer-pricing/1",
+  "rule": "example.merchant/discount",
+  "revision": "1",
+  "description": "At 10,000 cents or more, subtract 10% of the subtotal. Round the discount down to whole cents.",
+  "input": {"name": "subtotal", "unit": "cent", "min": "0", "max": "1000000"},
+  "output": {"name": "net_price", "unit": "cent", "min": "0", "max": "1000000"},
+  "expression": ["if", ["ge", "input", "10000"],
+    ["sub", "input", ["div_floor", "input", "10"]],
+    "input"
+  ],
+  "examples": [
+    {"input": "0", "expected": "0"},
+    {"input": "9999", "expected": "9999"},
+    {"input": "10000", "expected": "9000"},
+    {"input": "10001", "expected": "9001"},
+    {"input": "10009", "expected": "9009"},
+    {"input": "10010", "expected": "9009"},
+    {"input": "1000000", "expected": "900000"}
+  ]
+}

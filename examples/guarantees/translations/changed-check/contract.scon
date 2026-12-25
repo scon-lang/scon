@@ -1,0 +1,31 @@
+{
+  "specification": "scon/draft-3",
+  "profile": "typed-pricing/1",
+  "rule": "example.merchant/fixed_discount",
+  "revision": "1",
+  "description": "Subtract 10% at HKD 100.00 and above, rounding the discount down to a whole cent.",
+  "imports": {},
+  "input": {"type": "Money", "currency": "HKD", "scale": "2", "min": "0.00", "max": "10000.00"},
+  "output": {"type": "Money", "currency": "HKD", "scale": "2", "min": "0.00", "max": "10000.00"},
+  "guarantees": {
+    "requires": {
+      "nonnegative_subtotal": ["ge", "input", ["money", "HKD", "0.00"]]
+    },
+    "ensures": {
+      "net_nonnegative": ["ge", "output", ["money", "HKD", "0.00"]],
+      "no_increase": ["ge", "input", "output"],
+      "threshold_price": ["if", ["eq", "input", ["money", "HKD", "100.00"]], ["eq", "output", ["money", "HKD", "90.00"]], true],
+      "when_discount_applies": ["if", ["ge", "input", ["money", "HKD", "100.00"]], ["not", ["eq", "input", "output"]], ["eq", "input", "output"]]
+    },
+    "invariants": {
+      "currency_preserved": ["same_currency", "input", "output"]
+    }
+  },
+  "expression": ["if", ["ge", "input", ["money", "HKD", "100.00"]],
+    ["discount_floor", "input", ["decimal", "0.10"]], "input"
+  ],
+  "examples": [
+    {"input": {"currency": "HKD", "amount": "99.99"}, "expected": {"currency": "HKD", "amount": "99.99"}},
+    {"input": {"currency": "HKD", "amount": "100.01"}, "expected": {"currency": "HKD", "amount": "90.01"}}
+  ]
+}

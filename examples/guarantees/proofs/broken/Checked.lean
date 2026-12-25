@@ -1,0 +1,50 @@
+import Std
+
+-- scon-lean4/1 · example.lab/threshold_bug @ 1
+-- Amounts are exact signed integers in units of the declared scale.
+namespace SCON
+
+def contractSHA256 : String := "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a"
+
+def discountFloor (amount rate base : Int) : Int :=
+  amount - (amount * rate) / base
+
+-- input: Money, scale 2
+def inputCurrency : String := "HKD"
+-- output: Money, scale 2
+def outputCurrency : String := "HKD"
+
+def evaluate (x : Int) : Int :=
+  (if (x ≥ (10001 : Int)) then (discountFloor x 10 100) else x)
+
+-- requires.nonnegative_subtotal: (x ≥ (0 : Int))
+def admitted (x : Int) : Prop :=
+  (0 ≤ x ∧ x ≤ 1000000) ∧
+  (x ≥ (0 : Int))
+
+theorem domain_witness : admitted 9999 := by
+  unfold admitted
+  decide
+#print axioms domain_witness
+
+theorem domain_output_range (x : Int) (_h : admitted x) : (0 ≤ evaluate x ∧ evaluate x ≤ 1000000) := by
+  simp [admitted, evaluate, discountFloor, inputCurrency, outputCurrency] at *
+  repeat' first | trivial | split at * | omega
+#print axioms domain_output_range
+
+theorem ensures_net_nonnegative (x : Int) (_h : admitted x) : ((evaluate x) ≥ (0 : Int)) := by
+  simp [admitted, evaluate, discountFloor, inputCurrency, outputCurrency] at *
+  repeat' first | trivial | split at * | omega
+#print axioms ensures_net_nonnegative
+
+theorem ensures_no_increase (x : Int) (_h : admitted x) : (x ≥ (evaluate x)) := by
+  simp [admitted, evaluate, discountFloor, inputCurrency, outputCurrency] at *
+  repeat' first | trivial | split at * | omega
+#print axioms ensures_no_increase
+
+theorem invariants_currency_preserved (x : Int) (_h : admitted x) : (inputCurrency = outputCurrency) := by
+  simp [admitted, evaluate, discountFloor, inputCurrency, outputCurrency] at *
+  repeat' first | trivial | split at * | omega
+#print axioms invariants_currency_preserved
+
+end SCON

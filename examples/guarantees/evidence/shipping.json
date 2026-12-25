@@ -1,0 +1,31 @@
+{
+  "contract_sha256": "1958551a4047f1702dc6ec514d2bfa81a42d04ed5d12bc93c173a6001e49829b",
+  "scope": "interpreted_root_domain",
+  "status": "EXHAUSTIVE_PASS",
+  "planned": 1000001,
+  "visited": 1000001,
+  "excluded_by_requires": 0,
+  "completed": 1000001,
+  "coverage": [
+    {
+      "property": {
+        "rule": "example.merchant/shipping_fee",
+        "contract_sha256": "1958551a4047f1702dc6ec514d2bfa81a42d04ed5d12bc93c173a6001e49829b",
+        "phase": "ensures",
+        "name": "free_from_fifty"
+      },
+      "checked": 1000001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.merchant/shipping_fee",
+        "contract_sha256": "1958551a4047f1702dc6ec514d2bfa81a42d04ed5d12bc93c173a6001e49829b",
+        "phase": "invariants",
+        "name": "currency_preserved"
+      },
+      "checked": 1000001,
+      "failed": 0
+    }
+  ]
+}

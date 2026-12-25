@@ -1,0 +1,49 @@
+{
+  "format": "scon-stack/1",
+  "contract_sha256": "1958551a4047f1702dc6ec514d2bfa81a42d04ed5d12bc93c173a6001e49829b",
+  "input": {
+    "type": "Money",
+    "currency": "HKD",
+    "scale": "2",
+    "min": "0.00",
+    "max": "10000.00"
+  },
+  "output": {
+    "type": "Money",
+    "currency": "HKD",
+    "scale": "2",
+    "min": "0.00",
+    "max": "5.00"
+  },
+  "body": [
+    "input",
+    "push:5000",
+    "ge",
+    "push:0",
+    "push:500",
+    "select"
+  ],
+  "checks": [
+    {
+      "id": "ensures.free_from_fifty",
+      "code": [
+        "input",
+        "push:5000",
+        "ge",
+        "output",
+        "push:0",
+        "eq_num",
+        "output",
+        "push:500",
+        "eq_num",
+        "select"
+      ]
+    },
+    {
+      "id": "invariants.currency_preserved",
+      "code": [
+        "true"
+      ]
+    }
+  ]
+}

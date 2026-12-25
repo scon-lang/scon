@@ -1,0 +1,16 @@
+{
+  "specification": "scon/draft-1",
+  "profile": "integer-pricing/1",
+  "rule": "example.merchant/shipping",
+  "revision": "1",
+  "description": "Add 500 cents for shipping on subtotals below 5,000 cents. Shipping is free from 5,000 cents.",
+  "input": {"name": "subtotal", "unit": "cent", "min": "0", "max": "50000"},
+  "output": {"name": "total", "unit": "cent", "min": "500", "max": "50000"},
+  "expression": ["if", ["ge", "input", "5000"], "input", ["add", "input", "500"]],
+  "examples": [
+    {"input": "0", "expected": "500"},
+    {"input": "4999", "expected": "5499"},
+    {"input": "5000", "expected": "5000"},
+    {"input": "5001", "expected": "5001"}
+  ]
+}

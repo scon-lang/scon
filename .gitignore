@@ -1,0 +1,11 @@
+/bin/
+__pycache__/
+.venv/
+/scon
+/pricing-demo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/

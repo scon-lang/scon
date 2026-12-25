@@ -1,0 +1,47 @@
+name: SCON checks
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SCON_REQUIRE_LEAN: '1'
+      SCON_REQUIRE_RUNTIMES: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.x'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.11.1'
+      - name: Install local checkers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          python3 -m pip install -r conformance/requirements.txt
+      - name: Check source and dependencies
+        run: |
+          go mod download
+          go mod verify
+          go mod tidy -diff
+          test -z "$(gofmt -l cmd internal examples)"
+          go vet ./...
+          go build -trimpath -o bin/scon ./cmd/scon
+      - name: Run Go, Lean and runtime tests
+        run: go test -race -count=1 ./...
+      - name: Check language conformance and MCP stdio
+        run: python3 conformance/check.py
+      - name: Replay checked and failing Lean bundles
+        run: python3 tests/evidence.py ./bin/scon

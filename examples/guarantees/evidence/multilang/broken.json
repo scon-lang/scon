@@ -1,0 +1,64 @@
+{
+  "status": "MISMATCH",
+  "scope": "generated_implementations_vs_interpreted_scon",
+  "rule": "example.lab/threshold_bug",
+  "revision": "1",
+  "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+  "ir_sha256": "098fdff17a2e3da5b9956e0fb83c276a0efafd81b2a07df6e661fcf5b041df57",
+  "targets": [
+    {
+      "language": "go",
+      "generator": "scon-stack-go/1",
+      "source_sha256": "535f2f5f9c3aefb7ed3140b56f167c6ae64ffbaddec76a38e9e362af7d877309",
+      "driver_sha256": "cf7749b13c424cab0d7d31d34667b36ca0f166a7fda1a31bd736071170bed385",
+      "runtime": "go1.27.5 linux/amd64",
+      "worker_sha256": "f1d3fae48251b0aec4d6d70a84245ef549a185487fb4815539284c54752f60eb",
+      "matching_scon_decisions": 1000001
+    },
+    {
+      "language": "typescript",
+      "generator": "scon-stack-typescript/1",
+      "source_sha256": "40211d957fe6abaf198289e307120dbfa659372bb3f14b5af7d5a0b54c668fc5",
+      "driver_sha256": "670cfdfa81e4f4268e40ca04e06881785927f042561966daafbf0bb2a53f5991",
+      "runtime": "Node.js v24.11.1",
+      "matching_scon_decisions": 1000001
+    },
+    {
+      "language": "python",
+      "generator": "scon-stack-python/1",
+      "source_sha256": "17ed897c6b74885c13a52cef6dd7e6584a204c67f893e5b3a9741061d764231b",
+      "driver_sha256": "7d38cf0118da7eb4355505c41af2c5743dc3fe2029a6c69be24fbd42658db7b4",
+      "runtime": "Python 3.10.12",
+      "matching_scon_decisions": 1000001
+    }
+  ],
+  "planned": 1000001,
+  "visited": 1000001,
+  "implementations_agree": 1000001,
+  "all_match_scon": 1000001,
+  "scon_accepted": 1000000,
+  "scon_excluded_by_requires": 0,
+  "scon_guarantee_violations": 1,
+  "counterexample": {
+    "input_coefficient": "10000",
+    "scon": {
+      "status": "GUARANTEE_VIOLATION",
+      "failed_check": "ensures.threshold_price"
+    },
+    "implementations": {
+      "go": {
+        "status": "GUARANTEE_VIOLATION",
+        "failed_check": "ensures.threshold_price"
+      },
+      "python": {
+        "status": "GUARANTEE_VIOLATION",
+        "failed_check": "ensures.threshold_price"
+      },
+      "typescript": {
+        "status": "GUARANTEE_VIOLATION",
+        "failed_check": "ensures.threshold_price"
+      }
+    }
+  },
+  "reason": "all implementations reproduce a SCON guarantee violation"
+}

@@ -1,0 +1,37 @@
+{
+  "specification": "scon/draft-2",
+  "profile": "typed-pricing/1",
+  "rule": "example.merchant/checkout",
+  "revision": "1",
+  "description": "From 2027-01-01 UTC, members qualify for the 10% pricing rule. Add delivery charges on the original subtotal unless the order is for pickup.",
+  "imports": {
+    "pricing": {"rule": "example.merchant/member_price", "revision": "1", "sha256": "d318f19e2d753d427e0dfa72c565f6c026e4b55c2daf534d877f7862bd9c8ae7"},
+    "delivery": {"rule": "example.merchant/shipping_fee", "revision": "1", "sha256": "7823744a24dd75d3830f30660f8385306c4a625d5fa960696ae07eb648a9d8eb"}
+  },
+  "input": {"type": "Record", "fields": {
+    "subtotal": {"type": "Money", "currency": "HKD", "scale": "2", "min": "0.00", "max": "10000.00"},
+    "tier": {"type": "Enum", "name": "example.merchant/tier", "members": ["guest", "member"]},
+    "ordered_at": {"type": "DateTime"},
+    "pickup": {"type": "Boolean"}
+  }},
+  "output": {"type": "Money", "currency": "HKD", "scale": "2", "min": "0.00", "max": "10005.00"},
+  "expression": ["add",
+    ["if", ["and",
+      ["is", ["get", "input", "tier"], "member"],
+      ["ge", ["get", "input", "ordered_at"], ["datetime", "2027-01-01T00:00:00Z"]]
+    ],
+      ["call", "pricing", ["record", {"subtotal": ["get", "input", "subtotal"], "rate": ["decimal", "0.10"]}]],
+      ["get", "input", "subtotal"]
+    ],
+    ["if", ["get", "input", "pickup"],
+      ["money", "HKD", "0.00"],
+      ["call", "delivery", ["get", "input", "subtotal"]]
+    ]
+  ],
+  "examples": [
+    {"input": {"subtotal": {"currency": "HKD", "amount": "100.01"}, "tier": "member", "ordered_at": "2026-12-31T23:59:59Z", "pickup": false}, "expected": {"currency": "HKD", "amount": "100.01"}},
+    {"input": {"subtotal": {"currency": "HKD", "amount": "100.01"}, "tier": "member", "ordered_at": "2027-01-01T00:00:00Z", "pickup": false}, "expected": {"currency": "HKD", "amount": "90.01"}},
+    {"input": {"subtotal": {"currency": "HKD", "amount": "49.99"}, "tier": "guest", "ordered_at": "2027-01-01T00:00:00Z", "pickup": true}, "expected": {"currency": "HKD", "amount": "49.99"}},
+    {"input": {"subtotal": {"currency": "HKD", "amount": "49.99"}, "tier": "guest", "ordered_at": "2027-01-01T00:00:00Z", "pickup": false}, "expected": {"currency": "HKD", "amount": "54.99"}}
+  ]
+}

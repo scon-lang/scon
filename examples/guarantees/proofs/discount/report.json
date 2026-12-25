@@ -1,0 +1,91 @@
+{
+  "status": "ALL_CHECKED",
+  "scope": "generated_lean_model",
+  "rule": "example.merchant/fixed_discount",
+  "revision": "1",
+  "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+  "generator": "scon-lean4/1",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "source_sha256": "a2d523ceacb2c0017fac3e76f126b9455c645b6413c874cc2d1b1e20635893f2",
+  "checked_source_sha256": "a2d523ceacb2c0017fac3e76f126b9455c645b6413c874cc2d1b1e20635893f2",
+  "assumptions": [
+    "(0 ≤ x ∧ x ≤ 1000000)",
+    "nonnegative_subtotal: (x ≥ (0 : Int))"
+  ],
+  "theorems": [
+    {
+      "theorem": "SCON.domain_witness",
+      "phase": "domain",
+      "property": "nonempty",
+      "statement": ": admitted 9999",
+      "status": "PROVED"
+    },
+    {
+      "theorem": "SCON.domain_output_range",
+      "phase": "domain",
+      "property": "output_range",
+      "statement": "(x : Int) (_h : admitted x) : (0 ≤ evaluate x ∧ evaluate x ≤ 1000000)",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.ensures_net_nonnegative",
+      "phase": "ensures",
+      "property": "net_nonnegative",
+      "statement": "(x : Int) (_h : admitted x) : ((evaluate x) ≥ (0 : Int))",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.ensures_no_increase",
+      "phase": "ensures",
+      "property": "no_increase",
+      "statement": "(x : Int) (_h : admitted x) : (x ≥ (evaluate x))",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.ensures_threshold_price",
+      "phase": "ensures",
+      "property": "threshold_price",
+      "statement": "(x : Int) (_h : admitted x) : (if (x = (10000 : Int)) then ((evaluate x) = (9000 : Int)) else True)",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.ensures_when_discount_applies",
+      "phase": "ensures",
+      "property": "when_discount_applies",
+      "statement": "(x : Int) (_h : admitted x) : (if (x ≥ (10000 : Int)) then (¬ (x = (evaluate x))) else (x = (evaluate x)))",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.invariants_currency_preserved",
+      "phase": "invariants",
+      "property": "currency_preserved",
+      "statement": "(x : Int) (_h : admitted x) : (inputCurrency = outputCurrency)",
+      "status": "PROVED",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ]
+}

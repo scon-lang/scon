@@ -1,0 +1,25 @@
+{
+  "specification": "scon/draft-3",
+  "profile": "typed-pricing/1",
+  "rule": "example.merchant/shipping_fee",
+  "revision": "2",
+  "description": "Charge HKD 5.00 for delivery below HKD 50.00, using the pre-discount subtotal.",
+  "imports": {},
+  "input": {"type": "Money", "currency": "HKD", "scale": "2", "min": "0.00", "max": "10000.00"},
+  "output": {"type": "Money", "currency": "HKD", "scale": "2", "min": "0.00", "max": "5.00"},
+  "guarantees": {
+    "requires": {},
+    "ensures": {
+      "free_from_fifty": ["if", ["ge", "input", ["money", "HKD", "50.00"]],
+        ["eq", "output", ["money", "HKD", "0.00"]], ["eq", "output", ["money", "HKD", "5.00"]]]
+    },
+    "invariants": {"currency_preserved": ["same_currency", "input", "output"]}
+  },
+  "expression": ["if", ["ge", "input", ["money", "HKD", "50.00"]],
+    ["money", "HKD", "0.00"], ["money", "HKD", "5.00"]
+  ],
+  "examples": [
+    {"input": {"currency": "HKD", "amount": "49.99"}, "expected": {"currency": "HKD", "amount": "5.00"}},
+    {"input": {"currency": "HKD", "amount": "50.00"}, "expected": {"currency": "HKD", "amount": "0.00"}}
+  ]
+}

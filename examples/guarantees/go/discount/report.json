@@ -1,0 +1,19 @@
+{
+  "status": "EXHAUSTIVE_PASS",
+  "scope": "generated_go_vs_interpreted_scon",
+  "rule": "example.merchant/fixed_discount",
+  "revision": "1",
+  "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+  "ir_sha256": "563d3a8b73b8fb84125e4fab1d67374ba23c8d616ab3e6462e1b1972e9848113",
+  "source_sha256": "ba3aedde08022d2b40844af552ea33526f68895480b8379e0ca202ffd2e2cabd",
+  "generator": "scon-stack-go/1",
+  "driver_sha256": "cf7749b13c424cab0d7d31d34667b36ca0f166a7fda1a31bd736071170bed385",
+  "go_build": "go1.27.5 linux/amd64",
+  "worker_sha256": "b6b2db0387092ae9eb1e02d5ebe6f7f55e0a996f435099c35265022456704af5",
+  "planned": 1000001,
+  "visited": 1000001,
+  "matching_decisions": 1000001,
+  "scon_accepted": 1000001,
+  "scon_excluded_by_requires": 0,
+  "scon_guarantee_violations": 0
+}

@@ -1,0 +1,22 @@
+{
+  "specification": "scon/draft-2",
+  "profile": "typed-pricing/1",
+  "rule": "example.merchant/member_price",
+  "revision": "1",
+  "description": "At HKD 100.00 and above, subtract the supplied fraction of the subtotal. Round the discount down to whole cents.",
+  "imports": {},
+  "input": {"type": "Record", "fields": {
+    "subtotal": {"type": "Money", "currency": "HKD", "scale": "2", "min": "0.00", "max": "10000.00"},
+    "rate": {"type": "Decimal", "scale": "2", "min": "0.00", "max": "1.00"}
+  }},
+  "output": {"type": "Money", "currency": "HKD", "scale": "2", "min": "0.00", "max": "10000.00"},
+  "expression": ["if",
+    ["ge", ["get", "input", "subtotal"], ["money", "HKD", "100.00"]],
+    ["discount_floor", ["get", "input", "subtotal"], ["get", "input", "rate"]],
+    ["get", "input", "subtotal"]
+  ],
+  "examples": [
+    {"input": {"subtotal": {"currency": "HKD", "amount": "99.99"}, "rate": "0.10"}, "expected": {"currency": "HKD", "amount": "99.99"}},
+    {"input": {"subtotal": {"currency": "HKD", "amount": "100.01"}, "rate": "0.10"}, "expected": {"currency": "HKD", "amount": "90.01"}}
+  ]
+}

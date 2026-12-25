@@ -1,0 +1,17 @@
+[
+  {"case": "guarded subtraction", "expression": ["if", ["ge","input","2"], ["sub","input","2"], "input"], "outputs": ["0","1","0","1"]},
+  {"case": "exact integer above binary64", "min": "9007199254740993", "max": "9007199254740993", "expression": "input", "outputs": ["9007199254740993"]},
+  {"case": "int64 upper endpoint and wide intermediate", "min": "9223372036854775807", "max": "9223372036854775807", "expression": ["div_floor",["add","input","input"],"2"], "outputs": ["9223372036854775807"]},
+  {"case": "nested branch", "expression": ["if", ["ge", ["add","input","1"], "3"], ["if", ["ge","input","3"], "1", "0"], "input"], "outputs": ["0","1","0","1"]},
+  {"case": "unselected subtraction", "expression": ["if", ["ge","input","0"], "input", ["sub","0","1"]], "outputs": ["0","1","2","3"]},
+  {"case": "negative even when added back", "expression": ["add",["sub","1","input"],"4"], "example": "5", "error": "INVALID_CONTRACT"},
+  {"case": "unseen output violation", "expression": ["add","input","1"], "output_max": "3", "example": "1", "error": "INVALID_CONTRACT"},
+  {"case": "bad division in dead branch", "expression": ["if", ["ge","input","0"], "input", ["div_floor","input","0"]], "error": "INVALID_CONTRACT"},
+  {"case": "variable divisor", "expression": ["div_floor","input","input"], "error": "INVALID_CONTRACT"},
+  {"case": "boolean root", "expression": ["ge","input","1"], "error": "INVALID_CONTRACT"},
+  {"case": "bad arity", "expression": ["sub","input"], "error": "INVALID_CONTRACT"},
+  {"case": "numeric literal", "expression": ["add","input",1], "error": "INVALID_CONTRACT"},
+  {"case": "noncanonical decimal", "expression": "00", "error": "INVALID_CONTRACT"},
+  {"case": "example disagrees", "expression": "input", "example": "2", "error": "INVALID_CONTRACT"},
+  {"case": "unknown operation", "expression": ["clock"], "error": "UNSUPPORTED"}
+]

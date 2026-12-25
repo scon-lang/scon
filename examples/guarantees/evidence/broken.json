@@ -1,0 +1,93 @@
+{
+  "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+  "scope": "interpreted_root_domain",
+  "status": "MISMATCH",
+  "planned": 1000001,
+  "visited": 10001,
+  "excluded_by_requires": 0,
+  "completed": 10000,
+  "coverage": [
+    {
+      "property": {
+        "rule": "example.lab/threshold_bug",
+        "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+        "phase": "requires",
+        "name": "nonnegative_subtotal"
+      },
+      "checked": 10001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.lab/threshold_bug",
+        "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+        "phase": "ensures",
+        "name": "net_nonnegative"
+      },
+      "checked": 10001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.lab/threshold_bug",
+        "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+        "phase": "ensures",
+        "name": "no_increase"
+      },
+      "checked": 10001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.lab/threshold_bug",
+        "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+        "phase": "ensures",
+        "name": "threshold_price"
+      },
+      "checked": 10001,
+      "failed": 1
+    },
+    {
+      "property": {
+        "rule": "example.lab/threshold_bug",
+        "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+        "phase": "ensures",
+        "name": "when_discount_applies"
+      },
+      "checked": 10000,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.lab/threshold_bug",
+        "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+        "phase": "invariants",
+        "name": "currency_preserved"
+      },
+      "checked": 10000,
+      "failed": 0
+    }
+  ],
+  "counterexample": {
+    "root_input": {
+      "amount": "100.00",
+      "currency": "HKD"
+    },
+    "failure": {
+      "property": {
+        "rule": "example.lab/threshold_bug",
+        "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+        "phase": "ensures",
+        "name": "threshold_price"
+      },
+      "input": {
+        "amount": "100.00",
+        "currency": "HKD"
+      },
+      "observed": {
+        "amount": "100.00",
+        "currency": "HKD"
+      }
+    }
+  }
+}

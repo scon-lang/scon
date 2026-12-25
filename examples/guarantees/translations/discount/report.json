@@ -1,0 +1,81 @@
+{
+  "ir_sha256": "563d3a8b73b8fb84125e4fab1d67374ba23c8d616ab3e6462e1b1972e9848113",
+  "status": "ALL_CHECKED",
+  "scope": "scon_scalar_to_stack_ir",
+  "rule": "example.merchant/fixed_discount",
+  "revision": "1",
+  "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+  "generator": "scon-stack-lean4/1",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "source_sha256": "150c6e47cf74d28b5f77bb1f08b8e1036ba73e3a2b3a222fc89f5f492c85187f",
+  "checked_source_sha256": "150c6e47cf74d28b5f77bb1f08b8e1036ba73e3a2b3a222fc89f5f492c85187f",
+  "assumptions": [
+    "The Draft 3 loader checks numeric kinds, scales, currencies, ranges and pure operations.",
+    "JSON readers and elaboration faithfully reify the rule and image. The theorem starts at these decoded values.",
+    "The model uses exact integer coefficients and reports the first failed check. External runtimes and business approval are outside its scope."
+  ],
+  "theorems": [
+    {
+      "theorem": "SCON.compile_correct",
+      "phase": "compiler",
+      "property": "stack_preservation",
+      "statement": "Compiled expressions push the reference value and preserve the underlying stack for any continuation.",
+      "status": "PROVED",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "theorem": "SCON.rule_correct",
+      "phase": "compiler",
+      "property": "rule_preservation",
+      "statement": "The Lean compiler preserves the numeric result and ordered truth values of all named checks.",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.decision_correct",
+      "phase": "compiler",
+      "property": "decision_preservation",
+      "statement": "Applying bounds and taking the first failed check preserves the final decision.",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.artifact_matches",
+      "phase": "artifact",
+      "property": "artifact_matches",
+      "statement": ": candidate = lower original",
+      "status": "PROVED"
+    },
+    {
+      "theorem": "SCON.translation_correct",
+      "phase": "artifact",
+      "property": "translation_correct",
+      "statement": "(x : Int) : stackView candidate x = some (sourceView original x)",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.decision_equivalent",
+      "phase": "artifact",
+      "property": "decision_equivalent",
+      "statement": "(x : Int) : irDecision candidate x = some (sourceDecision original x)",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

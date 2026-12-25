@@ -1,0 +1,31 @@
+{
+  "status": "MISMATCH",
+  "scope": "generated_go_vs_interpreted_scon",
+  "rule": "example.lab/threshold_bug",
+  "revision": "1",
+  "contract_sha256": "a8953d27d9153b4706964616f7f630dff8ae2c31b4376fa74e025e4fa8f5769a",
+  "ir_sha256": "098fdff17a2e3da5b9956e0fb83c276a0efafd81b2a07df6e661fcf5b041df57",
+  "source_sha256": "535f2f5f9c3aefb7ed3140b56f167c6ae64ffbaddec76a38e9e362af7d877309",
+  "generator": "scon-stack-go/1",
+  "driver_sha256": "cf7749b13c424cab0d7d31d34667b36ca0f166a7fda1a31bd736071170bed385",
+  "go_build": "go1.27.5 linux/amd64",
+  "worker_sha256": "f1d3fae48251b0aec4d6d70a84245ef549a185487fb4815539284c54752f60eb",
+  "planned": 1000001,
+  "visited": 1000001,
+  "matching_decisions": 1000001,
+  "scon_accepted": 1000000,
+  "scon_excluded_by_requires": 0,
+  "scon_guarantee_violations": 1,
+  "counterexample": {
+    "input_coefficient": "10000",
+    "scon": {
+      "status": "GUARANTEE_VIOLATION",
+      "failed_check": "ensures.threshold_price"
+    },
+    "go": {
+      "status": "GUARANTEE_VIOLATION",
+      "failed_check": "ensures.threshold_price"
+    }
+  },
+  "reason": "both implementations reproduce a SCON guarantee violation"
+}

@@ -1,0 +1,6 @@
+{
+  "subtotal": {"currency": "HKD", "amount": "100.01"},
+  "tier": "member",
+  "ordered_at": "2027-01-01T00:00:00Z",
+  "pickup": false
+}

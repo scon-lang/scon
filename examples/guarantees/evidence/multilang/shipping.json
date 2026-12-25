@@ -1,0 +1,42 @@
+{
+  "status": "EXHAUSTIVE_PASS",
+  "scope": "generated_implementations_vs_interpreted_scon",
+  "rule": "example.merchant/shipping_fee",
+  "revision": "2",
+  "contract_sha256": "1958551a4047f1702dc6ec514d2bfa81a42d04ed5d12bc93c173a6001e49829b",
+  "ir_sha256": "44169a2445d2474e38c714c3ef8ce889e3550ce393e9b38ca8e90fa8cd6602ee",
+  "targets": [
+    {
+      "language": "go",
+      "generator": "scon-stack-go/1",
+      "source_sha256": "fab3b9b41e961c1aa7c25d59ec6b4921451acd280c11cca82e19201a67488901",
+      "driver_sha256": "cf7749b13c424cab0d7d31d34667b36ca0f166a7fda1a31bd736071170bed385",
+      "runtime": "go1.27.5 linux/amd64",
+      "worker_sha256": "43c1037a49854ff9c1d0b45cbcee6463db9ee65170f7ae88d998638469f80e66",
+      "matching_scon_decisions": 1000001
+    },
+    {
+      "language": "typescript",
+      "generator": "scon-stack-typescript/1",
+      "source_sha256": "a3a2b73aa49c597e34eab614c7a9f474436cf936e081d19f0443057d7356345a",
+      "driver_sha256": "670cfdfa81e4f4268e40ca04e06881785927f042561966daafbf0bb2a53f5991",
+      "runtime": "Node.js v24.11.1",
+      "matching_scon_decisions": 1000001
+    },
+    {
+      "language": "python",
+      "generator": "scon-stack-python/1",
+      "source_sha256": "e52fe44fba2befdb1fab2ecfe54629da6df9e63181ef366270537e95888580e0",
+      "driver_sha256": "7d38cf0118da7eb4355505c41af2c5743dc3fe2029a6c69be24fbd42658db7b4",
+      "runtime": "Python 3.10.12",
+      "matching_scon_decisions": 1000001
+    }
+  ],
+  "planned": 1000001,
+  "visited": 1000001,
+  "implementations_agree": 1000001,
+  "all_match_scon": 1000001,
+  "scon_accepted": 1000001,
+  "scon_excluded_by_requires": 0,
+  "scon_guarantee_violations": 0
+}

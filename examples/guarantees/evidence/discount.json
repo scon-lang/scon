@@ -1,0 +1,71 @@
+{
+  "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+  "scope": "interpreted_root_domain",
+  "status": "EXHAUSTIVE_PASS",
+  "planned": 1000001,
+  "visited": 1000001,
+  "excluded_by_requires": 0,
+  "completed": 1000001,
+  "coverage": [
+    {
+      "property": {
+        "rule": "example.merchant/fixed_discount",
+        "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+        "phase": "requires",
+        "name": "nonnegative_subtotal"
+      },
+      "checked": 1000001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.merchant/fixed_discount",
+        "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+        "phase": "ensures",
+        "name": "net_nonnegative"
+      },
+      "checked": 1000001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.merchant/fixed_discount",
+        "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+        "phase": "ensures",
+        "name": "no_increase"
+      },
+      "checked": 1000001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.merchant/fixed_discount",
+        "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+        "phase": "ensures",
+        "name": "threshold_price"
+      },
+      "checked": 1000001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.merchant/fixed_discount",
+        "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+        "phase": "ensures",
+        "name": "when_discount_applies"
+      },
+      "checked": 1000001,
+      "failed": 0
+    },
+    {
+      "property": {
+        "rule": "example.merchant/fixed_discount",
+        "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+        "phase": "invariants",
+        "name": "currency_preserved"
+      },
+      "checked": 1000001,
+      "failed": 0
+    }
+  ]
+}

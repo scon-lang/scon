@@ -1,0 +1,80 @@
+{
+  "ir_sha256": "ea10afd0522c00c78402dbde119d89c53461bb5e7952494c466f89f25336908d",
+  "counterexample": {
+    "input_coefficient": "10000",
+    "scon_coefficient": "9000",
+    "ir_body_coefficient": "10000",
+    "ir_first_failed_check": "ensures.threshold_price"
+  },
+  "status": "IR_MISMATCH",
+  "scope": "scon_scalar_to_stack_ir",
+  "rule": "example.merchant/fixed_discount",
+  "revision": "1",
+  "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+  "generator": "scon-stack-lean4/1",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "source_sha256": "14b2c2ca33175d56ecd482b9c6e8899fd7cd91938468e94428300c87707d162c",
+  "checked_source_sha256": "14b2c2ca33175d56ecd482b9c6e8899fd7cd91938468e94428300c87707d162c",
+  "assumptions": [
+    "The Draft 3 loader checks numeric kinds, scales, currencies, ranges and pure operations.",
+    "JSON readers and elaboration faithfully reify the rule and image. The theorem starts at these decoded values.",
+    "The model uses exact integer coefficients and reports the first failed check. External runtimes and business approval are outside its scope."
+  ],
+  "theorems": [
+    {
+      "theorem": "SCON.compile_correct",
+      "phase": "compiler",
+      "property": "stack_preservation",
+      "statement": "Compiled expressions push the reference value and preserve the underlying stack for any continuation.",
+      "status": "PROVED",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "theorem": "SCON.rule_correct",
+      "phase": "compiler",
+      "property": "rule_preservation",
+      "statement": "The Lean compiler preserves the numeric result and ordered truth values of all named checks.",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.decision_correct",
+      "phase": "compiler",
+      "property": "decision_preservation",
+      "statement": "Applying bounds and taking the first failed check preserves the final decision.",
+      "status": "PROVED",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SCON.artifact_differs",
+      "phase": "artifact",
+      "property": "artifact_differs",
+      "statement": ": candidate ≠ lower original",
+      "status": "PROVED"
+    },
+    {
+      "theorem": "SCON.observed_results",
+      "phase": "artifact",
+      "property": "observed_results",
+      "statement": ": (sourceView original 10000).1 = (9000 : Int) ∧\n    (stackView candidate 10000).map Prod.fst = some (10000 : Int)",
+      "status": "PROVED"
+    },
+    {
+      "theorem": "SCON.different_decisions",
+      "phase": "artifact",
+      "property": "different_decisions",
+      "statement": ": sourceDecision original 10000 = .ok (9000 : Int) ∧\n    irDecision candidate 10000 = some (.rejected \"ensures.threshold_price\") ∧\n    irDecision candidate 10000 ≠ some (sourceDecision original 10000)",
+      "status": "PROVED"
+    }
+  ],
+  "reason": "decoded instructions or named checks differ from the reference compiler"
+}

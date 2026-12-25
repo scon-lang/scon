@@ -1,0 +1,93 @@
+{
+  "format": "scon-stack/1",
+  "contract_sha256": "1fbb2381e72aa12c2c107daf98d95774c435165bf7cf42e74128edb9b558a822",
+  "input": {
+    "type": "Money",
+    "currency": "HKD",
+    "scale": "2",
+    "min": "0.00",
+    "max": "10000.00"
+  },
+  "output": {
+    "type": "Money",
+    "currency": "HKD",
+    "scale": "2",
+    "min": "0.00",
+    "max": "10000.00"
+  },
+  "body": [
+    "input",
+    "push:10000",
+    "ge",
+    "input",
+    "dup",
+    "push:10",
+    "mul",
+    "push:100",
+    "div",
+    "sub",
+    "input",
+    "select"
+  ],
+  "checks": [
+    {
+      "id": "requires.nonnegative_subtotal",
+      "code": [
+        "input",
+        "push:0",
+        "ge"
+      ]
+    },
+    {
+      "id": "ensures.net_nonnegative",
+      "code": [
+        "output",
+        "push:0",
+        "ge"
+      ]
+    },
+    {
+      "id": "ensures.no_increase",
+      "code": [
+        "input",
+        "output",
+        "ge"
+      ]
+    },
+    {
+      "id": "ensures.threshold_price",
+      "code": [
+        "input",
+        "push:10000",
+        "eq_num",
+        "output",
+        "push:9001",
+        "eq_num",
+        "true",
+        "select"
+      ]
+    },
+    {
+      "id": "ensures.when_discount_applies",
+      "code": [
+        "input",
+        "push:10000",
+        "ge",
+        "input",
+        "output",
+        "eq_num",
+        "not",
+        "input",
+        "output",
+        "eq_num",
+        "select"
+      ]
+    },
+    {
+      "id": "invariants.currency_preserved",
+      "code": [
+        "true"
+      ]
+    }
+  ]
+}

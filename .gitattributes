@@ -1,0 +1,11 @@
+*.scon -text
+docs/history/invariant-draft-1/discount.json -text
+examples/guarantees/proofs/** -text
+examples/guarantees/translations/** -text
+internal/lean4/Translation.lean text eol=lf
+internal/worker/drivers/* text eol=lf
+examples/guarantees/go/** text eol=lf
+examples/guarantees/python/** text eol=lf
+examples/guarantees/typescript/** text eol=lf
+examples/guarantees/evidence/multilang/** text eol=lf
+third_party/licenses/** -text

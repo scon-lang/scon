@@ -1,0 +1,19 @@
+{
+  "status": "EXHAUSTIVE_PASS",
+  "scope": "generated_go_vs_interpreted_scon",
+  "rule": "example.merchant/shipping_fee",
+  "revision": "2",
+  "contract_sha256": "1958551a4047f1702dc6ec514d2bfa81a42d04ed5d12bc93c173a6001e49829b",
+  "ir_sha256": "44169a2445d2474e38c714c3ef8ce889e3550ce393e9b38ca8e90fa8cd6602ee",
+  "source_sha256": "fab3b9b41e961c1aa7c25d59ec6b4921451acd280c11cca82e19201a67488901",
+  "generator": "scon-stack-go/1",
+  "driver_sha256": "cf7749b13c424cab0d7d31d34667b36ca0f166a7fda1a31bd736071170bed385",
+  "go_build": "go1.27.5 linux/amd64",
+  "worker_sha256": "43c1037a49854ff9c1d0b45cbcee6463db9ee65170f7ae88d998638469f80e66",
+  "planned": 1000001,
+  "visited": 1000001,
+  "matching_decisions": 1000001,
+  "scon_accepted": 1000001,
+  "scon_excluded_by_requires": 0,
+  "scon_guarantee_violations": 0
+}
