@@ -2,9 +2,13 @@
 
 **Declare. Constrain. Verify.**
 
-SCON is an experimental open-source specification language for declaring what a system can do, the constraints on its behavior and the guarantees a reviewer can check. A `.scon` file is a versioned UTF-8 JSON document. Its meaning lives in the [SCON Specification](SPECIFICATION.md), independently of the Go tools.
+SCON is an experimental open-source language for describing what a system can do, which rules it must follow and how to check its guarantees.
 
-Today the executable drafts describe deterministic decisions. Try a scheduler that admits up to 256 tasks, or a merchant that discounts an order at exactly 10,000 cents. Stateful, physical and autonomous systems are longer-term [design goals](ROADMAP.md).
+[Try a contract](#try-a-system-contract) · [Choose a check](#choose-the-check) · [Long-term architecture](#long-term-architecture) · [Specification](SPECIFICATION.md)
+
+![A SCON contract connects code and formal logic to AI, an autonomous car, robotics and spacecraft.](docs/assets/scon-overview.png)
+
+Today you can check deterministic decisions, such as how many tasks a scheduler admits or when an order qualifies for a discount. Each `.scon` file is a versioned UTF-8 JSON document. The [SCON Specification](SPECIFICATION.md) defines its meaning independently of the Go tools.
 
 ## Try a system contract
 
@@ -39,8 +43,19 @@ The first call returns 9,000 cents. The second command intentionally exits 1. Th
 
 The backends are experimental and limited to standalone numeric Draft 3 rules. Read the [assumptions and evidence limits](docs/trust.md) before relying on results. A proof attempt can remain open. No result authorizes deployment.
 
+## Long-term architecture
+
+The goal is to let different tools work from the same contract. A canonical intermediate representation (SCON IR) would give them a shared model of its rules and guarantees. The SCON Protocol would let systems discover contracts and exchange evidence about what each tool checked.
+
+![The SCON Specification defines features, rules, invariants and guarantees. SCON IR connects AI agents, a compiler, a proof engine, a registry, migration tools and a runtime. The SCON Protocol connects those tools to software, robotics, automotive, aerospace, industry and AI systems.](docs/assets/scon-architecture.svg)
+
+**Any Language. Any System. Any Era.**
+
+The [current implementation](PROJECT_OVERVIEW.md#architecture-today) has an experimental [stack IR](docs/backends/translation.md) for a subset of numeric rules and a [local Draft 1 catalog](spec/protocol/README.md). The shared IR, broader evidence exchange and support for physical and autonomous systems are [research goals](ROADMAP.md).
+
 ## Explore
 
+- [Language foundation proposal](proposals/0002-language-foundation.md) · [Phase 1 proofs and conformance vectors](conformance/foundation/README.md)
 - [Philosophy](PHILOSOPHY.md) · [Project overview](PROJECT_OVERVIEW.md) · [Roadmap](ROADMAP.md)
 - [Language drafts](spec/README.md) · [SCON Protocol](spec/protocol/README.md) · [Conformance](conformance/check.py)
 - [Migration from BCS and BCP](docs/migration.md) · [Changes](CHANGELOG.md)

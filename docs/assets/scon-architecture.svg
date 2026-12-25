@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" viewBox="0 0 900 530" role="img" aria-labelledby="title desc">
+  <title id="title">SCON long-term architecture</title>
+  <desc id="desc">The specification defines a shared formal representation for six kinds of tools. The protocol connects these tools to systems in six application domains.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#071e31"/>
+      <stop offset="1" stop-color="#10132c"/>
+    </linearGradient>
+    <linearGradient id="links" x2="0" y2="1">
+      <stop stop-color="#5fe6eb"/>
+      <stop offset="1" stop-color="#bca8ff"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f4faff; font-size: 17px; font-weight: 600 }
+      .heading { font-size: 23px; font-weight: 700; fill: #78f1f0 }
+      .caption { fill: #d0deef; font-weight: 400; font-size: 18px }
+      .icons { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+  </defs>
+  <rect width="900" height="530" rx="18" fill="url(#background)"/>
+
+  <!-- Shared connections, without implying an order of execution. -->
+  <g fill="none" stroke="url(#links)" stroke-width="2">
+    <path d="M450 96v24 M450 192v20 M85 212H815 M85 212v20 M231 212v20 M377 212v20 M523 212v20 M669 212v20 M815 212v20
+             M85 306v20 M231 306v20 M377 306v20 M523 306v20 M669 306v20 M815 306v20 M85 326H815 M450 326v18
+             M450 416v20 M85 436H815 M85 436v18 M231 436v18 M377 436v18 M523 436v18 M669 436v18 M815 436v18"/>
+  </g>
+
+  <g fill="#0c3043" stroke="#51cdd5" stroke-width="1.5">
+    <rect x="195" y="24" width="510" height="72" rx="12"/>
+    <rect x="195" y="120" width="510" height="72" rx="12"/>
+  </g>
+  <text class="heading" x="450" y="54">SCON Specification</text>
+  <text class="caption" x="450" y="80">Features · Rules · Invariants · Guarantees</text>
+  <text class="heading" x="450" y="150">SCON IR</text>
+  <text class="caption" x="450" y="176">Canonical formal representation</text>
+
+  <g class="icons" stroke="#89d8ff" transform="translate(0 255)">
+    <path transform="translate(85)" d="M0-15v5 M-10-10h20q4 0 4 4v13q0 4-4 4h-20q-4 0-4-4v-13q0-4 4-4 M-6-3v4 M6-3v4 M-3 6h6"/>
+    <path transform="translate(231)" d="M-8-9l-9 9 9 9 M8-9l9 9-9 9 M4-14l-8 28"/>
+    <path transform="translate(377)" d="M0-15l13 5v9q0 10-13 16-13-6-13-16v-9z M-6 0l4 4 8-9"/>
+    <g transform="translate(523)">
+      <ellipse cy="-10" rx="13" ry="5"/>
+      <path d="M-13-10v20a13 5 0 0 0 26 0v-20 M-13 0a13 5 0 0 0 26 0"/>
+    </g>
+    <path transform="translate(669)" d="M-14-6h28l-7-7 M14-6l-7 7 M14 6h-28l7 7 M-14 6l7-7"/>
+    <g transform="translate(815)">
+      <circle r="15"/>
+      <path d="M-4-7L7 0l-11 7z"/>
+    </g>
+  </g>
+  <g transform="translate(0 295)">
+    <text x="85">AI Agents</text>
+    <text x="231">Compiler</text>
+    <text x="377">Proof Engine</text>
+    <text x="523">Registry</text>
+    <text x="669">Migration</text>
+    <text x="815">Runtime</text>
+  </g>
+
+  <rect x="195" y="344" width="510" height="72" rx="12" fill="#242349" stroke="#ad9bf7" stroke-width="1.5"/>
+  <text class="heading" style="fill:#d0bdff" x="450" y="374">SCON Protocol</text>
+  <text class="caption" x="450" y="400">Interoperability · Discovery · Evidence</text>
+
+  <g class="icons" stroke="#c5afff" transform="translate(0 475)">
+    <path transform="translate(85)" d="M-15-12h30v24h-30z M-15-5h30 M-9 0l4 4-4 4 M0 8h7"/>
+    <g transform="translate(231)">
+      <path d="M-13 14H4 M-8 14l-4-11 6-11 M-1-10H9l4 8 M9 4l4-6 4 6"/>
+      <circle cx="-4" cy="-10" r="3"/>
+      <circle cx="-12" cy="3" r="3"/>
+    </g>
+    <path transform="translate(377)" d="M-15 8v-8l5-10h20l5 10v8z M-15-1h30 M-11 3h4 M7 3h4 M-12 8v4 M12 8v4"/>
+    <path transform="translate(523)" d="M0-15q3 0 3 11l13 8v3L3 4l-1 7 4 3H-6l4-3-1-7-13 3V4l13-8q0-11 3-11z"/>
+    <path transform="translate(669)" d="M-15 12v-25h6v13l12-7v7l12-7v19z M-9 6h2 M-1 6h2 M7 6h2"/>
+    <path transform="translate(815)" d="M-11-11h22v22h-22z M-5-5H5V5H-5z M-6-15v4 M0-15v4 M6-15v4 M-6 11v4 M0 11v4 M6 11v4 M-15-6h4 M-15 0h4 M-15 6h4 M11-6h4 M11 0h4 M11 6h4"/>
+  </g>
+  <g transform="translate(0 512)">
+    <text x="85">Software</text>
+    <text x="231">Robotics</text>
+    <text x="377">Automotive</text>
+    <text x="523">Aerospace</text>
+    <text x="669">Industry</text>
+    <text x="815">AI Systems</text>
+  </g>
+</svg>
