@@ -1,6 +1,6 @@
 # Transition to native SCON
 
-**Design direction.** Authors write one native `.scon` file per system. The proposed compiler reads that text directly, checks it and constructs the typed Core in memory. The native toolchain must be usable without a JSON library, JSON Schema, a second source reader or any generated sidecar file. No additional file extension is planned.
+**Design direction.** Authors write one native `.scon` file per system. The [native reader](../../internal/core/ir.go) reads that text directly, checks it and constructs the typed Core in memory. The native toolchain must be usable without a JSON library, JSON Schema, a second source reader or any generated sidecar file. No additional file extension is planned.
 
 ```text
 native .scon source
@@ -15,7 +15,7 @@ typed Core in memory
         +-- produce evidence
 ```
 
-The [current drafts](../../SPECIFICATION.md) describe experimental inputs already in the repository. The native design makes a deliberate format break. An old example passed to the future native parser should receive a source diagnostic. Do not try a second grammar or silently reinterpret its version. Keep historical artifacts reproducible at their recorded revisions.
+The [current drafts](../../SPECIFICATION.md) describe experimental inputs already in the repository. The native design makes a deliberate format break. An old example passed to the native parser receives a source diagnostic. Do not try a second grammar or silently reinterpret its version. Keep historical artifacts reproducible at their recorded revisions.
 
 This is a proposed dependency structure. Today the [Lean generator](../../internal/lean4/generate.go) and [stack compiler](../../internal/stackir/compile.go) consume a validated typed contract and unmarshal its original JSON again. The [Lean translation checker](../../internal/lean4/translation.go) embeds both documents for independent decoding. Simply replacing the parser would bypass assumptions in all three paths.
 
@@ -68,7 +68,7 @@ A second counterexample is `input − input` over [0,10]. Draft 2 rejects the in
 | [CLI](../../cmd/scon/), [MCP](../../cmd/scon/mcp.go), [catalog](../../internal/protocol/catalog.go) | Keep protocol bindings outside the native toolchain. A native author must be able to check a contract with all transport adapters absent. |
 | [Migration](../../internal/migrate/convert.go), [conformance](../../conformance/check.py), [end-to-end checks](../../tests/) | Retain the recorded outcomes of positive and negative controls. Treat BCS conversion as draft history. Add future language vectors under conformance and integration checks under tests only after approval. |
 
-## Acceptance criteria after parser approval
+## Native acceptance criteria
 
 1. Read a native contract, check it and report a decision without a JSON dependency, an intermediate file or a protocol adapter. Fail explicitly on unsupported input.
 2. Verify that the native proof and evidence paths consume typed data directly. The [Phase 1 fixtures](../../conformance/foundation/README.md) use an experimental test encoding. Their current reader is outside the proposed native dependency graph. Port the cases without making that encoding a prerequisite for native conformance.

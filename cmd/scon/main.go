@@ -12,6 +12,7 @@ import (
 	"os"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/scon-lang/scon/internal/core"
 	"github.com/scon-lang/scon/internal/protocol"
 	"github.com/scon-lang/scon/internal/scalar"
 )
@@ -43,6 +44,10 @@ Code generation and Lean 4 (standalone Draft 3 numeric rules):
   scon verify-ir ROOT --bundle DIR
   scon prove ROOT [--out NEW_DIR]
   scon check-proof ROOT --bundle DIR
+
+Native SCON 0.1 (zero-JSON core):
+  scon native check|hash|verify|eval|replay FILE ...
+  scon native emit-smt|verify-smt|emit-lean|prove-lean FILE
 
 Pass --sha256 DIGEST immediately before FILE or ROOT to pin its bytes.
 Use integer cents without leading zeroes. MCP uses standard input/output.`
@@ -101,6 +106,12 @@ func run(args []string) error {
 		return nil
 	}
 	switch args[0] {
+	case "native":
+		err := core.RunCLI(args[1:], os.Stdout)
+		if errors.Is(err, core.ErrBlocked) {
+			return blocked
+		}
+		return err
 	case "migrate":
 		return runMigrate(args[1:])
 	case "generate", "prove", "check-proof", "verify-ir", "verify-go", "verify-all", "verify-python", "verify-typescript":

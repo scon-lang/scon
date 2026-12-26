@@ -79,6 +79,13 @@ Distinguish invalid specification, malformed request, out of domain, failed prem
 
 Current `TYPECHECKED` includes examples. `EXHAUSTIVE_PASS` is relative to the reported finite scope. `UNPROVED` leaves a goal open. `PROVED` concerns the named checked theorem. `ALL_CHECKED` concerns the generated set within one scope. `IR_MISMATCH` can mean structural inequality alone. See the [audit](EXISTING_ARCHITECTURE_AUDIT.md) for the faulty discount, including the difference between checked translation and policy failure.
 
+## Native checker results
+
+- `verify` explores reachable states. Exhaustion requires an admission for every feature. State or request limits leave the result incomplete.
+- `emit-smt` separates independent obligations with SMT-LIB resets. `verify-smt` checks each obligation in isolation. It checks the closed initialization result against the evaluator for both satisfiable and unsatisfiable answers. It requests values only after a satisfiable answer, requires a second consistent answer and replays complete source assignments in the evaluator. The empty tuple is valid for a stateless, nullary request. Solver errors, missing values, malformed output and unconfirmed witnesses cannot establish success. `SymbolicUnsat` concerns induction under the declared invariant with separate invariant-state admission witnesses. A counterexample to induction may be unreachable.
+- `emit-lean` generates obligations. `prove-lean` requires Lean 4.19.0, strict warnings and exactly one permitted axiom report per theorem. A successful process with missing, unexpected or duplicate reports leaves the result Incomplete and the obligations at Generated. A separate evaluator search must find a reachable admission for each feature within 4,096 states and 10,000 requests. A conditional theorem may be proved while overall coverage remains `Incomplete`. `Checked` concerns the generated model and the reported admissions. Translation correctness and deployment correspondence remain separate obligations.
+- Reference-model verification declines behavioral relations. The [replay profile](EVIDENCE_AND_RECEIPTS.md#native-replay-profile) checks supplied observations for either feature mode.
+
 ## Trusted computing base by conclusion
 
 - **All conclusions** depend on policy adequacy, units, authority over input facts and the chosen observation boundary. These are review assumptions. Pinning bytes gives identity without establishing authority.

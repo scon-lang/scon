@@ -40,7 +40,7 @@ fields(R) = (f₁,…,fₙ) in ASCII order    ρ ⊢ e₁ ⇓ v₁ … ρ ⊢ e�
 ρ ⊢ r(e₁,…,eₙ) ⇓ w
 ```
 
-Premises are evaluated left to right. Strict `op` is exact integer addition, subtraction, multiplication by a literal, integer order (`<`, `<=`) or equality on the same carrier. Equality compares mathematical values. Evaluation of `a and b` follows `if a then b else false`. Evaluation of `a or b` follows `if a then true else b`. `p => q` follows `if p then q else true`. `p <=> q` is strict Boolean equality. Use the [floor inequality](TYPE_SYSTEM.md) even for negative dividends. Evaluate record fields in ASCII name order, project only declared fields and compare enum cases by type and name. No implicit conversion. A well-typed call sees only the fresh parameter environment. No user expression can observe the evaluator's budget.
+Premises are evaluated left to right. Strict `op` is exact integer addition, subtraction, multiplication by a literal, integer order (`<`, `<=`, `>`, `>=`) or equality (`==`, `!=`) on the same carrier. In Core IR, `a != b`, `a > b` and `a >= b` lower to `not(eq(a,b))`, `not(le(a,b))` and `not(lt(a,b))` respectively, preserving left-to-right operand order. Equality compares mathematical values. Evaluation of `a and b` follows `if a then b else false`. Evaluation of `a or b` follows `if a then true else b`. `p => q` follows `if p then q else true`. `p <=> q` is strict Boolean equality. Use the [floor inequality](TYPE_SYSTEM.md) even for negative dividends. Evaluate record fields in ASCII name order, project only declared fields and compare enum cases by type and name. No implicit conversion. A well-typed call sees only the fresh parameter environment. No user expression can observe the evaluator's budget.
 
 ## Feature invocation
 

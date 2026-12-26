@@ -29,8 +29,8 @@ Let `Γ` map in-scope names to carriers and `Δ` map rule names to ordered carri
 | --- | --- |
 | Canonical integer literal, or `true` / `false` | Int, or Bool respectively |
 | `Γ(v) = τ` | `v : τ`, including permitted state projections |
-| `a,b : Int` | `a + b` and `a - b` have type Int. `a < b` and `a <= b` have type Bool. |
-| `a,b` of the same carrier | `a == b : Bool`. No chained comparisons. |
+| `a,b : Int` | `a + b` and `a - b` have type Int. `a < b`, `a <= b`, `a > b` and `a >= b` have type Bool. |
+| `a,b` of the same carrier | `a == b` and `a != b` have type Bool. No chained comparisons. |
 | `p,q : Bool` | `not p`, `p and q`, `p or q`, `p => q` and `p <=> q` have type Bool |
 | `E` declares case `c` | `E.c : E` |
 | Record `R` declares exactly `fᵢ : Dᵢ` and each `eᵢ` has the carrier of `Dᵢ` | `R { fᵢ = eᵢ } : R`, each field supplied once |

@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 25
     env:
       SCON_REQUIRE_LEAN: '1'
+      SCON_REQUIRE_Z3: '1'
       SCON_REQUIRE_RUNTIMES: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -27,7 +28,8 @@ jobs:
       - name: Install local checkers
         run: |
           sudo apt-get update
-          sudo apt-get install -y elan
+          sudo apt-get install -y elan z3
+          z3 --version
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
           python3 -m pip install -r conformance/requirements.txt
@@ -39,6 +41,11 @@ jobs:
           test -z "$(gofmt -l cmd internal examples)"
           go vet ./...
           go build -trimpath -o bin/scon ./cmd/scon
+      - name: Check the standalone native frontend and Core IR
+        run: |
+          GOTOOLCHAIN=local GOPROXY=off GOMODCACHE="$RUNNER_TEMP/native-modules" go build -trimpath -o bin/scon-native ./cmd/scon-native
+          python3 conformance/core_ir/check.py
+          python3 conformance/core_ir/compare.py bin/scon-native
       - name: Check SIP 0002 foundations and independent vectors
         run: |
           python3 conformance/foundation/check.py

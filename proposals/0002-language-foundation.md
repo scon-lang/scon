@@ -1,14 +1,14 @@
 # SIP 0002 · SCON language foundation review
 
-**Status — Phase 1 only.** The [Lean model and conformance vectors](../conformance/foundation/README.md) test the proposed semantics. Native syntax remains under review. It assigns no language identifier, grammar, extension or new behavior. The existing [SIP 0001 on the system model](0001-system-model.md) retains its number and status. This second revision replaces the earlier foundation proposal for discussion.
+**Status — Phases 1 and 2 complete.** The [Lean model and conformance vectors](../conformance/foundation/README.md) check the proposed step semantics (Phase 1), and [SIP 0003](0003-native-source.md), [Core IR](../docs/design/CORE_IR.md) and the [zero-JSON Core IR checks](../conformance/core_ir/README.md) lock Candidate A (`scon 0.1`) and canonical hashing (Phase 2). The existing [SIP 0001 on the system model](0001-system-model.md) retains its number and status. Drafts 1–3 remain unchanged in [SPECIFICATION.md](../SPECIFICATION.md). Phase 3 implements the [native Go frontend](../internal/core/ir.go). Native verification and unsigned replay remain experimental in Phases 4 and 5.
 
 **Declare. Constrain. Verify.**
 
 ## Recommendation
 
-Define SCON over finite, discrete steps. Separate a deterministic **reference model** that computes a candidate from a **behavioral contract** that judges supplied responses without prescribing a choice. Keep the environment, caller and provider obligations distinct. Use a single native frontend and `.scon` as the only contract file extension. Parsing, type checking, the semantic IR, verification and evidence replay must work without JSON. Take explicit braces and `pre.` / `post.` to review as the leading notation. No syntax selection is final.
+Define SCON over finite, discrete steps. Separate a deterministic **reference model** that computes a candidate from a **behavioral contract** that judges supplied responses without prescribing a choice. Keep the environment, caller and provider obligations distinct. Use a single native frontend and `.scon` as the only contract file extension. Parsing, type checking, the semantic IR, verification and evidence replay must work without JSON. SIP 0003 selects explicit braces and `pre.` / `post.` for native 0.1.
 
-This review pauses feature expansion, new generation targets, registries, enterprise capabilities and further protocol work. The proposal does not authorize a parser, compiler rewrite or conversion of existing files. Further implementation requires separate approval.
+This review pauses feature expansion, new generation targets, registries, enterprise capabilities and further protocol work. The experimental native reader leaves historical draft files unchanged.
 
 ## What has authority?
 
@@ -16,12 +16,12 @@ This review pauses feature expansion, new generation targets, registries, enterp
 | --- | --- |
 | Normative for existing versions | The [SCON Specification](../SPECIFICATION.md) and the selected [language and protocol drafts](../spec/README.md). They alone define the existing versions in scope. |
 | Implemented or observed | [Architecture audit](../docs/design/EXISTING_ARCHITECTURE_AUDIT.md). Source observations, saved evidence and local CLI runs have different scopes. |
-| Proposed | The foundation and all native examples in this review. “v0.1” is a working scope label. No current reader is expected to accept these examples. |
-| Unresolved | Decisions below, including the grammar, identifiers, interoperability promises and evidence format. Nothing here changes old approvals. |
+| Proposed | Extensions beyond the finite 0.1 core, including general contract composition and signed evidence. |
+| Unresolved | Interoperability commitments and a portable evidence format. Nothing here changes old approvals. |
 
 ## Why start here?
 
-Current `.scon` files are restricted JSON instances of a purpose-built contract model. JSON Schema checks their structure. The drafts already define many semantic choices, including arithmetic, units, invocation order and exclusions. Preserve that investment. The major missing abstraction is a system whose state survives a call.
+Draft 1–3 `.scon` files are restricted JSON instances of a purpose-built contract model. JSON Schema checks their structure. The drafts already define many semantic choices, including arithmetic, units, invocation order and exclusions. Preserve that investment. The major missing abstraction is a system whose state survives a call.
 
 A concrete example is a queue with 257 waiting tasks. The [working batch rule](../examples/systems/batch-limit.scon) returns 256. A system might return 256 and forget to remove those tasks. The current rule has no successor state to inspect. The following **candidate A** fragment illustrates the extra observation in a single-threaded model with no arrivals during the step.
 
@@ -78,13 +78,13 @@ The first step proposes 256 and leaves 1. The second proposes 1 and leaves 0. Th
 | Where do bounds apply? | Exact signed intermediate integers and bounded storage, input and result domains. Check every admitted candidate. | Static interval rejection may simplify some targets but loses guarded operations and changes which source is accepted. |
 | Which clauses are distinct? | Separate assumptions and caller requirements. Require postconditions for relations. Check shared step and state invariants. | Review whether to warn on models that have only structural checks. |
 | How much composition? | Local total rules and conjunction first. Keep draft-specific call behavior out of the native core. | Native imports need explicit revision, failure, state ownership and circularity rules. |
-| Which surface is the leading candidate? | Review braces first for explicit ownership. Compare indentation and mathematical notation on equal terms. | Measured semantic errors, accessibility and repair effort should drive selection. No layout has been adopted. |
+| Which notation applies? | SIP 0003 specifies braces for 0.1. | Revisit future versions using measured semantic errors, accessibility and repair effort. |
 | What counts as verification? | Report reachable safety, induction, non-vacuity, translation and implementation evidence separately. | Decide which uncovered features block overall success and which observations future adapters must preserve. |
-| What does a native author need? | One `.scon` file. The compiler builds a typed IR in memory. No JSON reader, schema, intermediate file or fallback is required. | Decide the native version declaration and diagnostic format. |
+| What does a native author need? | One `.scon` file. The compiler builds a typed IR in memory. No JSON reader, schema, intermediate file or fallback is required. | The header is `scon 0.1`. Portable diagnostic encoding remains open. |
 
-## Native source review
+## Native source acceptance (Phase 2)
 
-[SIP 0003](0003-native-source.md) turns the leading notation into a proposed grammar. It specifies one source extension, a direct path from native source to the in-memory model and a build test for independence from JSON. The [Core node dictionary](../docs/design/CORE_IR.md) describes the values a native frontend would produce.
+[SIP 0003](0003-native-source.md) locks the Candidate A brace notation as the SCON 0.1 native grammar, including context-sensitive `-` lexing, 30 reserved words, multiline `enum`/`record` braces, surface `!=`/`>`/`>=` desugaring, one `.scon` extension and a zero-JSON build boundary. The [Core node dictionary and canonical byte grammar](../docs/design/CORE_IR.md) and [Phase 2 verification suite](../conformance/core_ir/README.md) verify expression and full-system `contract_ir_hash` digests independently of JSON.
 
 ## Gate before frontend implementation
 
@@ -96,7 +96,7 @@ Phase 1 uses the [pinned Lean version](../lean-toolchain) and [language-neutral 
 4. Require a reproducible kernel check with named statements, pinned toolchain, axiom inspection and no placeholders. Archive the exact inputs and output. Require independent, language-neutral conformance vectors for the [six models](../docs/design/VERIFICATION_MODEL.md), relational response pairs, frames, signed division, enum and record rejection, error priority and incomplete traces. Each vector should include scope, initial state, requests, any observations, expected judgments, successor and first failure.
 5. Require review and authorized publication of those vectors before parser implementation. The [replay guide](../conformance/foundation/README.md) distinguishes the Lean claims from the independent example checks.
 
-**Parser gate.** Require both completion of Phase 1 and explicit sign-off on the Candidate A syntax experiment before any parser or syntax implementation. Approval of a design direction or of a proof task alone cannot open this gate.
+**Parser gate.** Both Phase 1 (Lean mechanization and foundation vectors) and Phase 2 (Candidate A sign-off in [SIP 0003](0003-native-source.md) and canonical Core IR vectors) are now complete. Phase 3 implements the native Go parser, binder/type checker and evaluator against these frozen fixtures.
 
 ## Review and implementation sequence
 

@@ -10,9 +10,35 @@ SCON is an experimental open-source language for describing what a system can do
 
 You can use SCON to check how many tasks a scheduler admits or when an order qualifies for a discount. The [SCON Specification](SPECIFICATION.md) defines what each contract means independently of the Go tools.
 
-The CLI currently reads the JSON-based [Drafts 1–3](spec/README.md). [SIP 0003](proposals/0003-native-source.md) proposes native `.scon` source with no JSON dependency. The native parser is still pending.
+The CLI reads both the JSON-based [Drafts 1–3](spec/README.md) and native `.scon` files beginning with `scon 0.1` (`scon native ...` or the standalone zero-JSON [scon-native](cmd/scon-native/main.go) binary) defined by [SIP 0003](proposals/0003-native-source.md) and [Core IR](docs/design/CORE_IR.md).
 
 ## Try a system contract
+
+### Native SCON 0.1
+
+The following example checks a counter that stops accepting increments at two. Save it as `counter.scon`.
+
+```text
+scon 0.1
+system Counter {
+  state n: Int[0..2] = 0
+  feature inc() {
+    requires room: pre.n < 2
+    next n = pre.n + 1
+    ensures grows: pre.n < post.n
+  }
+}
+```
+
+```sh
+go build -trimpath -o bin/scon-native ./cmd/scon-native
+./bin/scon-native verify counter.scon
+./bin/scon-native eval counter.scon inc --state n=1
+```
+
+Expect three reachable states, two admitted increments and one exclusion. The single evaluation produces `n=2`. See the [trace example](docs/design/EVIDENCE_AND_RECEIPTS.md#native-replay-profile) to check the observed steps.
+
+### Typed drafts
 
 From the repository root with Go 1.25 or later, run
 
@@ -37,13 +63,15 @@ The first call returns 9,000 cents. The second command intentionally exits 1. Th
 
 | Question | Command or guide | Evidence |
 | --- | --- | --- |
+| Does a native model preserve its guarantees? | `scon-native verify-smt` or `scon-native prove-lean` | [Inductive checks and their limits](docs/design/VERIFICATION_MODEL.md#native-checker-results) |
+| Do supplied observations match a native contract? | `scon-native replay FILE TRACE` | [Unsigned receipt over observed steps](docs/design/EVIDENCE_AND_RECEIPTS.md#native-replay-profile) |
 | Is this input admissible and what happens? | [CLI and MCP](docs/cli.md) | Single decision on a pinned snapshot |
 | Are the declared guarantees met on the finite domain? | `scon typed verify` | Counts, exclusions and a counterexample on failure |
 | Does Lean accept these obligations? | [scon prove](docs/backends/lean4.md) | Named theorems about a generated model |
 | Does this stack IR preserve the decoded calculation and checks? | [scon verify-ir](docs/backends/translation.md) | Lean translation check for the supported scalar subset |
 | What do the generated programs actually do? | [scon verify-all](docs/backends/multilang.md) | Local comparison of Go, Python and TypeScript |
 
-The backends are experimental and limited to standalone numeric Draft 3 rules. Read the [assumptions and evidence limits](docs/trust.md) before relying on results. A proof attempt can remain open. No result authorizes deployment.
+The stack IR and cross-language code generation backends are experimental and limited to standalone numeric Draft 3 rules. Read the [assumptions and evidence limits](docs/trust.md) before relying on results. A proof attempt can remain open. No result authorizes deployment.
 
 ## Long-term architecture
 
@@ -53,21 +81,21 @@ The goal is to let different tools work from the same contract. A canonical inte
 
 **Any Language. Any System. Any Era.**
 
-The [current implementation](PROJECT_OVERVIEW.md#architecture-today) has an experimental [stack IR](docs/backends/translation.md) for a subset of numeric rules and a [local Draft 1 catalog](spec/protocol/README.md). The shared IR, broader evidence exchange and support for physical and autonomous systems are [research goals](ROADMAP.md).
+The [current implementation](PROJECT_OVERVIEW.md#architecture-today) has an experimental [stack IR](docs/backends/translation.md) for a subset of numeric rules and a [local Draft 1 catalog](spec/protocol/README.md). The native frontend has its own [Core IR](docs/design/CORE_IR.md). Broader evidence exchange and support for physical and autonomous systems are [research goals](ROADMAP.md).
 
 ## Roadmap
 
 | Phase | Milestone | Status |
 | --- | --- | --- |
 | 1 | [Lean 4 proofs and conformance vectors](conformance/foundation/README.md) for the step model | ✅ Complete |
-| 2 | [Native `.scon` syntax](proposals/0003-native-source.md) and [Core IR](docs/design/CORE_IR.md) | 🟡 Proposed |
-| 3 | Native parser, type checker and evaluator | ⏳ Planned |
-| 4 | Symbolic verification and Lean proofs for native contracts | ⏳ Planned |
-| 5 | [Trace replay and conformance receipts](docs/design/EVIDENCE_AND_RECEIPTS.md) | ⏳ Planned |
-| 6 | Cross-language contract discovery and evidence exchange | 🔭 Future |
+| 2 | [Native `.scon` syntax](proposals/0003-native-source.md), [Core IR](docs/design/CORE_IR.md) and [zero-JSON digest checks](conformance/core_ir/README.md) | 🟢 Implemented |
+| 3 | [Native parser, type checker, Core IR and evaluator](internal/core/ir.go) with [zero-JSON CLI](cmd/scon-native/main.go) | 🟢 Implemented |
+| 4 | [QF_LIA symbolic verification](internal/core/smt.go) and [native Lean 4 checks](internal/core/lean4.go) | 🟢 Implemented |
+| 5 | [Trace replay and unsigned receipts](docs/design/EVIDENCE_AND_RECEIPTS.md#native-replay-profile) | 🟢 Implemented |
+| 6 | Cross-language contract discovery and evidence exchange | ⏸️ Pending |
 | 7 | Temporal, distributed and physical systems | 🔬 Research |
 
-Parser work awaits approval of the native syntax. See the [detailed roadmap](ROADMAP.md) for longer-term goals and verification criteria.
+[Native verification](docs/design/VERIFICATION_MODEL.md#native-checker-results) checks generated models. A replay receipt describes the supplied observations and relies on the caller for their accuracy. See the [detailed roadmap](ROADMAP.md) for longer-term goals and verification criteria.
 
 ## Explore
 
