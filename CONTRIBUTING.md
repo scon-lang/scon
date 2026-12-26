@@ -17,6 +17,7 @@ go build -trimpath -o bin/scon ./cmd/scon
 go build -trimpath -o bin/scon-native ./cmd/scon-native
 python3 conformance/core_ir/check.py
 python3 conformance/core_ir/compare.py bin/scon-native
+python3 tests/native_exchange.py bin/scon-native
 python3 conformance/foundation/check.py
 python3 conformance/foundation/check_lean.py
 SCON_REQUIRE_LEAN=1 SCON_REQUIRE_Z3=1 SCON_REQUIRE_RUNTIMES=1 go test -race -count=1 ./...

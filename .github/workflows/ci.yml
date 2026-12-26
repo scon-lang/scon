@@ -46,6 +46,7 @@ jobs:
           GOTOOLCHAIN=local GOPROXY=off GOMODCACHE="$RUNNER_TEMP/native-modules" go build -trimpath -o bin/scon-native ./cmd/scon-native
           python3 conformance/core_ir/check.py
           python3 conformance/core_ir/compare.py bin/scon-native
+          python3 tests/native_exchange.py bin/scon-native
       - name: Check SIP 0002 foundations and independent vectors
         run: |
           python3 conformance/foundation/check.py

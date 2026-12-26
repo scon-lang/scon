@@ -128,6 +128,10 @@ func isCanonicalDecimal(s string) bool {
 var ErrBlocked = errors.New("contract check blocked")
 
 const NativeUsage = `SCON 0.1 native frontend (zero-JSON):
+  discover FILE...                       List explicitly selected native snapshots
+  check-catalog CATALOG FILE...          Compare a catalog against selected snapshots
+  evidence FILE TRACE|--lean             Export a replay receipt or open obligations
+  check-evidence FILE TRACE|--lean PACKET  Regenerate and compare the entire packet
   check FILE                             Parse, type-check and verify initial state
   hash FILE                              Print source_sha256, contract_ir_hash and canonical IR
   verify FILE                            Run finite reachable safety verification
@@ -149,6 +153,9 @@ func RunCLI(args []string, stdout io.Writer) error {
 	if len(rest) < 1 {
 		return errors.New(NativeUsage)
 	}
+	if cmd == "discover" || cmd == "check-catalog" {
+		return runCatalog(cmd, rest, stdout)
+	}
 	file := rest[0]
 	raw, err := readSource(file)
 	if err != nil {
@@ -160,6 +167,11 @@ func RunCLI(args []string, stdout io.Writer) error {
 	}
 
 	switch cmd {
+	case "evidence", "check-evidence":
+		if (cmd == "evidence" && len(rest) != 2) || (cmd == "check-evidence" && len(rest) != 3) {
+			return errors.New(NativeUsage)
+		}
+		return sys.runEvidence(rest[1:], stdout)
 	case "check":
 		if len(rest) != 1 {
 			return errors.New(NativeUsage)

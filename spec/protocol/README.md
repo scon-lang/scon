@@ -2,6 +2,8 @@
 
 **Status** — Experimental local profile. SCON Protocol defines operations on [SCON](../language/README.md) snapshots. A client can use the same operations through a local application or through an MCP tool adapter. The contract language is independent of the transport.
 
+For native SCON 0.1 snapshots see the separate [experimental local exchange profile](../../proposals/0004-local-exchange.md). It adds no Draft 1 or MCP operations.
+
 ## Workflow
 
 1. A human selects local files when starting the process. Validate their original bytes once and retain immutable snapshots. Fail startup on invalid files or conflicting bytes for a single rule and revision. Deduplicate identical artifacts.

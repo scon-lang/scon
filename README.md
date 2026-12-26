@@ -4,7 +4,7 @@
 
 SCON is an experimental open-source language for describing what a system can do, which rules it must follow and how to check its guarantees.
 
-[Try a contract](#try-a-system-contract) · [Choose a check](#choose-the-check) · [Long-term architecture](#long-term-architecture) · [Roadmap](#roadmap) · [Specification](SPECIFICATION.md)
+[Try a contract](#try-a-system-contract) · [Exchange evidence](#exchange-evidence-locally) · [Choose a check](#choose-the-check) · [Long-term architecture](#long-term-architecture) · [Roadmap](#roadmap) · [Specification](SPECIFICATION.md)
 
 ![A SCON contract connects code and formal logic to AI, an autonomous car, robotics and spacecraft.](docs/assets/scon-overview.png)
 
@@ -50,6 +50,19 @@ go build -trimpath -o bin/scon ./cmd/scon
 
 The [batch limit](examples/systems/batch-limit.scon) uses the Integer type in the existing typed-pricing/1 profile. For each queue depth from 0 to 4,096 the contract requires a full batch whenever possible, at most 256 tasks and no more tasks than are waiting. The verifier checks three guarantees over 4,097 inputs. It says nothing about scheduling fairness or concurrent arrivals.
 
+## Exchange evidence locally
+
+Use the counter above and the [sample trace](docs/design/EVIDENCE_AND_RECEIPTS.md#native-replay-profile) saved as `counter.trace`.
+
+```sh
+./bin/scon-native discover counter.scon > contracts.catalog
+./bin/scon-native evidence counter.scon counter.trace > counter.evidence
+python3 conformance/core_ir/exchange.py inspect contracts.catalog counter.scon counter.evidence counter.trace
+./bin/scon-native check-evidence counter.scon counter.trace counter.evidence
+```
+
+Python independently checks the catalog entry, artifact identities and reported coverage. The last command replays the observations in Go. The [local exchange profile](proposals/0004-local-exchange.md) also distinguishes generated Lean obligations from checked theorems. Records are unsigned.
+
 ## Find a disagreement
 
 ```sh
@@ -92,7 +105,7 @@ The [current implementation](PROJECT_OVERVIEW.md#architecture-today) has an expe
 | 3 | [Native parser, type checker, Core IR and evaluator](internal/core/ir.go) with [zero-JSON CLI](cmd/scon-native/main.go) | 🟢 Implemented |
 | 4 | [QF_LIA symbolic verification](internal/core/smt.go) and [native Lean 4 checks](internal/core/lean4.go) | 🟢 Implemented |
 | 5 | [Trace replay and unsigned receipts](docs/design/EVIDENCE_AND_RECEIPTS.md#native-replay-profile) | 🟢 Implemented |
-| 6 | Cross-language contract discovery and evidence exchange | ⏸️ Pending |
+| 6 | [Local Go and Python discovery and evidence exchange](proposals/0004-local-exchange.md) | 🟢 Implemented |
 | 7 | Temporal, distributed and physical systems | 🔬 Research |
 
 [Native verification](docs/design/VERIFICATION_MODEL.md#native-checker-results) checks generated models. A replay receipt describes the supplied observations and relies on the caller for their accuracy. See the [detailed roadmap](ROADMAP.md) for longer-term goals and verification criteria.

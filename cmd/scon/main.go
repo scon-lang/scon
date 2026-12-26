@@ -46,6 +46,10 @@ Code generation and Lean 4 (standalone Draft 3 numeric rules):
   scon check-proof ROOT --bundle DIR
 
 Native SCON 0.1 (zero-JSON core):
+  scon native discover FILE...
+  scon native check-catalog CATALOG FILE...
+  scon native evidence FILE TRACE|--lean
+  scon native check-evidence FILE TRACE|--lean PACKET
   scon native check|hash|verify|eval|replay FILE ...
   scon native emit-smt|verify-smt|emit-lean|prove-lean FILE
 
